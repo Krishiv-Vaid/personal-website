@@ -26,79 +26,43 @@
     if (!saved) setTheme(e.matches ? 'dark' : 'light', false);
   });
 
-  /* ---------- header + nav ---------- */
-  const header = document.querySelector('.top');
-  const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  const navLinks = [...document.querySelectorAll('.nav a')];
-  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if ('IntersectionObserver' in window) {
-    const spy = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(s => spy.observe(s));
-
-    const reveal = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('in'); reveal.unobserve(entry.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    // Only animate sections that start below the fold; never hide what's already on screen.
-    document.querySelectorAll('.reveal').forEach(el => {
-      if (el.getBoundingClientRect().top < innerHeight) return;
-      el.classList.add('pending');
-      reveal.observe(el);
-    });
-  }
-
-  /* ---------- small details ---------- */
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const clock = document.getElementById('local-time');
-  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit' });
-  const tick = () => { clock.textContent = fmt.format(new Date()).toLowerCase(); };
-  tick();
-  setInterval(tick, 15000);
-
   /* ---------- visitor counter ----------
      The request was already sent from <head> (window.__visit); this only renders it. */
   const visits = document.getElementById('visits');
-  const odo = visits.querySelector('.odo');
-  const visitsSr = document.getElementById('visits-sr');
+  if (visits) counter(visits);
 
-  function renderOdometer(n) {
-    const text = n.toLocaleString('en-US');
-    odo.classList.remove('loading');
-    odo.innerHTML = '<span class="hash">#</span>';
-    const reels = [];
-    for (const ch of text) {
-      if (ch === ',') { const c = document.createElement('span'); c.className = 'comma'; c.textContent = ','; odo.append(c); continue; }
-      const d = document.createElement('span');
-      d.className = 'd';
-      const reel = document.createElement('span');
-      reel.innerHTML = '0123456789'.split('').map(x => `<span>${x}</span>`).join('');
-      d.append(reel);
-      odo.append(d);
-      reels.push([reel, Number(ch)]);
+  function counter(visits) {
+    const odo = visits.querySelector('.odo');
+    const visitsSr = document.getElementById('visits-sr');
+
+    function renderOdometer(n) {
+      const text = n.toLocaleString('en-US');
+      odo.textContent = '';
+      const reels = [];
+      for (const ch of text) {
+        if (ch === ',') { const c = document.createElement('span'); c.textContent = ','; odo.append(c); continue; }
+        const d = document.createElement('span');
+        d.className = 'd';
+        const reel = document.createElement('span');
+        reel.innerHTML = '0123456789'.split('').map(x => `<span>${x}</span>`).join('');
+        d.append(reel);
+        odo.append(d);
+        reels.push([reel, Number(ch)]);
+      }
+      visitsSr.textContent = `You are visitor number ${text}.`;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        reels.forEach(([reel, digit], i) => {
+          reel.style.transitionDelay = `${i * 40}ms`;
+          reel.style.transform = `translateY(-${digit}em)`;
+        });
+      }));
     }
-    visitsSr.textContent = `You are visitor number ${text}.`;
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      reels.forEach(([reel, digit], i) => {
-        reel.style.transitionDelay = `${i * 40}ms`;
-        reel.style.transform = `translateY(-${digit}em)`;
-      });
-    }));
-  }
 
-  odo.classList.add('loading');
-  odo.textContent = '#···';
-  Promise.resolve(window.__visit)
-    .then(n => { if (!Number.isSafeInteger(n) || n < 1) throw new Error('bad count'); renderOdometer(n); })
-    .catch(() => visits.classList.add('hidden'));
+    odo.textContent = '···';
+    Promise.resolve(window.__visit)
+      .then(n => { if (!Number.isSafeInteger(n) || n < 1) throw new Error('bad count'); renderOdometer(n); })
+      .catch(() => visits.classList.add('hidden'));
+  }
 
   /* ---------- double pendulum ---------- */
   const canvas = document.getElementById('pendulum');
@@ -115,7 +79,7 @@
 
     function readColors() {
       const cs = getComputedStyle(root);
-      colors = { fg: cs.getPropertyValue('--fg').trim(), accent: cs.getPropertyValue('--accent').trim(), faint: cs.getPropertyValue('--faint').trim() };
+      colors = { fg: cs.getPropertyValue('--fg').trim(), accent: cs.getPropertyValue('--accent').trim() };
     }
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);

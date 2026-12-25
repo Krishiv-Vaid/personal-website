@@ -4,30 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Krishiv Vaid</title>
-  <meta name="description" content="Krishiv Vaid: CS & Statistics at the University of Waterloo. Software engineer at USAMO Guide, previously ML at Orangutany and harmonic-analysis research at the University of Toronto.">
-  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Krishiv Vaid studies computer science and statistics at the University of Waterloo, writes papers in combinatorics, and builds systems from scratch.">
   <link rel="canonical" href="https://krishvaid.me/">
   <meta property="og:title" content="Krishiv Vaid">
-  <meta property="og:description" content="CS & Statistics at Waterloo. Software, math research, and things built from scratch.">
+  <meta property="og:description" content="Krishiv Vaid studies computer science and statistics at the University of Waterloo, writes papers in combinatorics, and builds systems from scratch.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://krishvaid.me/">
-  <meta property="og:image" content="https://krishvaid.me/public/images/social-preview.png">
+  <meta property="og:image" content="https://krishvaid.me/public/images/social-preview.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/public/vaid-icon.svg?v=3" type="image/svg+xml">
   <link rel="icon" href="/public/favicon-32.png?v=3" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/public/apple-touch-icon.png?v=3">
-  <!-- Set the theme before first paint so there is no flash. -->
-  <script>
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = t;
-    })();
-  </script>
+  <script>if (/^#(about|interests)$/.test(location.hash)) location.replace('/experience.html' + location.hash);</script>
   <!-- Count the visit before CSS and fonts load; main.js renders the result. -->
   <script>
     window.__visit = (function () {
@@ -42,28 +34,32 @@
       return go();
     })();
   </script>
+  <!-- Set the theme before first paint so there is no flash. -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..500;1,400&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&text=%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%BF%E0%A4%B5%20%E0%A4%B5%E0%A5%88%E0%A4%A6&display=swap">
-  <link rel="stylesheet" href="/css/styles.css?v=16">
-  <script src="/js/main.js?v=8" defer></script>
+  <link rel="stylesheet" href="/css/styles.css?v=17">
+  <script src="/js/main.js?v=9" defer></script>
+  <script src="/js/bins.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-
-  <header class="top">
+  <header>
     <div class="wrap top-inner">
-      <a class="brand" href="/" aria-label="Krishiv Vaid, home">
-        <svg class="mark mark-top" viewBox="-33 -1072 1542 1111" aria-hidden="true"><path class="mark-glyph" d="M690 -740V-632H580V0H454V-158Q428 -119 384.5 -97.0Q341 -75 285 -75Q217 -75 165.5 -105.5Q114 -136 86.5 -190.0Q59 -244 59 -314Q59 -381 87.0 -434.0Q115 -487 166.5 -516.5Q218 -546 285 -546Q342 -546 385.0 -524.0Q428 -502 454 -463V-632H-21V-740ZM454 -309V-310Q454 -364 418.5 -403.0Q383 -442 319 -442Q261 -442 223.5 -406.0Q186 -370 186 -311Q186 -251 223.5 -214.5Q261 -178 319 -178Q362 -178 392.5 -197.0Q423 -216 438.5 -246.0Q454 -276 454 -309ZM578 -737H468Q405 -780 378.0 -795.0Q351 -810 325.0 -814.0Q299 -818 241 -818H191V-899H238Q294 -899 321.0 -895.5Q348 -892 375.5 -878.5Q403 -865 444 -833Q406 -901 375.0 -932.0Q344 -963 316.5 -970.5Q289 -978 243 -978H191V-1060H241Q321 -1060 362.5 -1042.5Q404 -1025 450.5 -960.0Q497 -895 578 -737ZM861 -301Q861 -246 894.0 -213.5Q927 -181 982 -181Q1027 -181 1059.5 -209.0Q1092 -237 1092 -289H1211V27H1085V-138Q1063 -109 1027.0 -93.5Q991 -78 945 -78Q885 -78 836.0 -104.0Q787 -130 758.0 -181.0Q729 -232 729 -305Q729 -380 763.5 -433.5Q798 -487 858.5 -514.0Q919 -541 996 -541H1046V-632H649V-740H1302L1301 -632H1176V-430H1009Q943 -430 902.0 -396.0Q861 -362 861 -301Z"/><circle class="mark-dot" cx="1411" cy="-75" r="84"/></svg>
-        <span class="brand-name">krishiv vaid</span>
-      </a>
-      <nav class="nav" aria-label="Sections">
-        <a href="#work">work</a>
-        <a href="#research">research</a>
-        <a href="#projects">projects</a>
-        <a href="#about">about</a>
-        <a class="wide-only" href="#interests">interests</a>
+      <a class="brand" href="/" aria-label="Krishiv Vaid, home"><svg class="mark" viewBox="-33 -1072 1542 1111" aria-hidden="true"><path class="mark-glyph" d="M690 -740V-632H580V0H454V-158Q428 -119 384.5 -97.0Q341 -75 285 -75Q217 -75 165.5 -105.5Q114 -136 86.5 -190.0Q59 -244 59 -314Q59 -381 87.0 -434.0Q115 -487 166.5 -516.5Q218 -546 285 -546Q342 -546 385.0 -524.0Q428 -502 454 -463V-632H-21V-740ZM454 -309V-310Q454 -364 418.5 -403.0Q383 -442 319 -442Q261 -442 223.5 -406.0Q186 -370 186 -311Q186 -251 223.5 -214.5Q261 -178 319 -178Q362 -178 392.5 -197.0Q423 -216 438.5 -246.0Q454 -276 454 -309ZM578 -737H468Q405 -780 378.0 -795.0Q351 -810 325.0 -814.0Q299 -818 241 -818H191V-899H238Q294 -899 321.0 -895.5Q348 -892 375.5 -878.5Q403 -865 444 -833Q406 -901 375.0 -932.0Q344 -963 316.5 -970.5Q289 -978 243 -978H191V-1060H241Q321 -1060 362.5 -1042.5Q404 -1025 450.5 -960.0Q497 -895 578 -737ZM861 -301Q861 -246 894.0 -213.5Q927 -181 982 -181Q1027 -181 1059.5 -209.0Q1092 -237 1092 -289H1211V27H1085V-138Q1063 -109 1027.0 -93.5Q991 -78 945 -78Q885 -78 836.0 -104.0Q787 -130 758.0 -181.0Q729 -232 729 -305Q729 -380 763.5 -433.5Q798 -487 858.5 -514.0Q919 -541 996 -541H1046V-632H649V-740H1302L1301 -632H1176V-430H1009Q943 -430 902.0 -396.0Q861 -362 861 -301Z"/><circle class="mark-dot" cx="1411" cy="-75" r="84"/></svg></a>
+      <nav class="nav" aria-label="Main">
+        <a href="/research.html">Research</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/experience.html">Experience</a>
       </nav>
       <button class="theme" type="button" id="theme-toggle" aria-label="Switch theme">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -76,243 +72,102 @@
   </header>
 
   <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="hero-name">
-      <p class="eyebrow mono"><span class="pulse" aria-hidden="true"></span>toronto, on <span class="sep">·</span> <time id="local-time">--:--</time></p>
-      <h1 id="hero-name">Krishiv Vaid <span class="dev" lang="hi">कृषिव वैद</span></h1>
-      <p class="lede">
-        I study computer science &amp; statistics at
-        <a class="org" href="https://uwaterloo.ca/"><img src="/public/logos/uwaterloo.ca.png" alt="" width="16" height="16">the University of Waterloo</a>.
-        I work on machine learning and software, I’m especially drawn to AI4Science,
-        and the rest of my time goes to math research.
-        <span class="loves"><span class="heart mono" role="img" aria-label="i love math">i <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.6-4.6-9.5-9.3C1.1 7.8 3.3 4.2 7 4.2c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.7 0 5.9 3.6 4.5 7-1.9 4.7-9.5 9.3-9.5 9.3z"/></svg> math</span><span class="heart heart-cpp mono" role="img" aria-label="i love C++">i <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.6-4.6-9.5-9.3C1.1 7.8 3.3 4.2 7 4.2c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.7 0 5.9 3.6 4.5 7-1.9 4.7-9.5 9.3-9.5 9.3z"/></svg><svg class="cpp-logo" viewBox="0 0 306 344.35" aria-hidden="true"><path fill="#00599C" d="M302.107,258.262c2.401-4.159,3.893-8.845,3.893-13.053V99.14c0-4.208-1.49-8.893-3.892-13.052L153,172.175 L302.107,258.262z"/><path fill="#004482" d="M166.25,341.193l126.5-73.034c3.644-2.104,6.956-5.737,9.357-9.897L153,172.175L3.893,258.263 c2.401,4.159,5.714,7.793,9.357,9.896l126.5,73.034C147.037,345.401,158.963,345.401,166.25,341.193z"/><path fill="#659AD2" d="M302.108,86.087c-2.402-4.16-5.715-7.793-9.358-9.897L166.25,3.156c-7.287-4.208-19.213-4.208-26.5,0 L13.25,76.19C5.962,80.397,0,90.725,0,99.14v146.069c0,4.208,1.491,8.894,3.893,13.053L153,172.175L302.108,86.087z"/><text x="153" y="214" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-weight="600" font-size="132" letter-spacing="-6" fill="#fff">C++</text></svg></span></span>
-      </p>
-      <ul class="status">
-        <li><span class="k mono">now</span><span>software engineer at <a class="org" href="https://usamoguide.com/"><img src="/public/logos/usamoguide.com.png" alt="" width="16" height="16">USAMO Guide</a> and <a class="org" href="https://www.waterloorocketry.com/"><img src="/public/logos/waterloorocketry.png" alt="" width="16" height="16">Waterloo Rocketry</a></span></li>
-        <li><span class="k mono">research</span><span>AI for science &amp; mathematics at <a class="org" href="https://www.csail.mit.edu/"><img src="/public/logos/mit-csail-logo.png" alt="" width="16" height="16">MIT CSAIL</a></span></li>
-        <li><span class="k mono">on the side</span><span>working on open math problems with <a class="org" href="https://claude.ai/"><img src="/public/logos/claude.png" alt="" width="16" height="16">Claude</a></span></li>
-        <li><span class="k mono">before</span><span>ML at <span class="org plain"><img src="/public/logos/orangutany-copper.png" alt="" width="16" height="16">Orangutany</span>, harmonic analysis research at <a class="org" href="https://www.math.toronto.edu/"><img src="/public/logos/utoronto.ca.png" alt="" width="16" height="16">UofT</a></span></li>
-        <li><span class="k mono">building</span><span><a href="#projects">TinyTorch</a>, a deep learning framework in C++20</span></li>
-      </ul>
-      <ul class="links mono" aria-label="Elsewhere">
-        <li><a href="https://github.com/Krishiv-Vaid" target="_blank" rel="noopener noreferrer">github<span class="arr" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://www.linkedin.com/in/krishiv-vaid">linkedin<span class="arr" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://x.com/krishiv_v22">x<span class="arr" aria-hidden="true">↗</span></a></li>
-        <li><a href="mailto:kvaid@uwaterloo.ca">email<span class="arr" aria-hidden="true">↗</span></a></li>
-      </ul>
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-text">
+        <h1 id="name">Krishiv Vaid <span class="dev" lang="hi">कृषिव वैद</span></h1>
+        <div>
+          <p class="lede">I study computer science and statistics at the University of Waterloo. I write papers in combinatorics and build systems from scratch, including a deep learning framework and a chess engine.</p>
+          <p class="contact"><a href="mailto:kvaid@uwaterloo.ca">Email</a><a href="https://github.com/Krishiv-Vaid">GitHub</a><a href="https://www.linkedin.com/in/krishiv-vaid">LinkedIn</a><a href="https://x.com/krishiv_v22">X</a></p>
+        </div>
+      </div>
+      <figure class="bins">
+        <div class="bins-plot"></div>
+        <figcaption class="bins-foot">
+          <p><span class="bins-text"></span> From <a href="/research.html#bins">Sorting Pairs in Bins</a>.</p>
+          <label class="bins-ctl"><span class="sr">Number of bins</span><input type="range" min="3" max="39" value="24"><output>24 bins</output></label>
+        </figcaption>
+      </figure>
     </section>
 
-    <section id="work" class="block reveal" aria-labelledby="work-h">
-      <h2 id="work-h" class="label mono"><span class="num">01</span>work</h2>
-      <ol class="entries">
-        <li class="entry">
-          <div class="entry-head">
-            <img class="logo" src="/public/logos/usamoguide.com.png" alt="" width="28" height="28">
-            <div class="entry-title">
-              <h3><a href="https://usamoguide.com/">USAMO Guide</a></h3>
-              <p class="role">Software Engineer</p>
-            </div>
-            <p class="when mono">aug 2026 — now</p>
+    <section id="research" class="block" aria-labelledby="research-h">
+      <div class="block-head"><h2 id="research-h">Papers</h2><a href="/research.html">All research</a></div>
+      <ol class="papers">
+        <li>
+          <div>
+            <h3><a href="/research.html#narayana">Coefficientwise log-concavity of the <i>q</i>-<i>m</i>-Narayana numbers</a></h3>
+            <p>A computer-assisted proof of a conjecture of Rodelet–Causse and Tevlin.</p>
           </div>
-          <p class="summary">Core infrastructure for an open-source olympiad math platform used by <strong>130,000+</strong> students across 165 lessons.</p>
-          <ul class="points">
-            <li>Built the React/Gatsby + TypeScript frontend with Tailwind CSS, serving a <strong>31,000+</strong> problem bank.</li>
-            <li>Integrated Supabase: Postgres with row-level security, auth, and <strong>7</strong> edge functions for groups and admin roles.</li>
-            <li>Automated compiling <strong>429</strong> Asymptote diagrams to SVG; set up Vercel, Storybook, Lighthouse CI and linting.</li>
-          </ul>
-          <p class="tags mono">typescript · react · gatsby · supabase · postgres</p>
+          <p class="src">Preprint, Dec 2026</p>
         </li>
-        <li class="entry">
-          <div class="entry-head">
-            <img class="logo" src="/public/logos/waterloorocketry.png" alt="" width="28" height="28">
-            <div class="entry-title">
-              <h3><a href="https://www.waterloorocketry.com/">Waterloo Rocketry</a></h3>
-              <p class="role">Software Engineer</p>
-            </div>
-            <p class="when mono">sep 2026 — now</p>
+        <li>
+          <div>
+            <h3><a href="/research.html#bins">Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes</a></h3>
+            <p>The fewest exchanges that solve Winkler’s sorting puzzle, for every size up to 39 bins and infinitely many beyond.</p>
           </div>
-          <p class="summary">Ground-systems software for the University of Waterloo’s student rocketry team.</p>
-          <ul class="points">
-            <li>Develop React/TypeScript ground-systems software, including a live sensor-monitoring dashboard.</li>
-            <li>Ship features through code review in the team’s open-source repos, working with the avionics and firmware sub-teams.</li>
-            <li>Build typed, reusable React components that stream and chart live telemetry for operators during engine tests.</li>
-          </ul>
-          <p class="tags mono">react · typescript · telemetry · open source</p>
+          <p class="src">Preprint, Dec 2026</p>
         </li>
-        <li class="entry">
-          <div class="entry-head">
-            <img class="logo" src="/public/logos/orangutany-copper.png" alt="" width="28" height="28">
-            <div class="entry-title">
-              <h3>Orangutany</h3>
-              <p class="role">Machine Learning Engineer</p>
-            </div>
-            <p class="when mono">apr — aug 2026</p>
+        <li>
+          <div>
+            <h3><a href="/research.html#dreams">Dream Engineering: How Brain-Computer Interfaces and Neurostimulation Can Influence Dreaming</a></h3>
+            <p>A review of 50 sources on detecting, influencing and recording dreams.</p>
           </div>
-          <p class="summary">Computer-vision species identification, from the API to an iOS app.</p>
-          <ul class="points">
-            <li>Built the Node.js backend for a CV identification API that ranks the top-3 species matches by confidence.</li>
-            <li>Designed a multi-photo check that flags mixed-species uploads (top match &lt; <strong>90%</strong> or margin &lt; <strong>15</strong> pts).</li>
-            <li>Shipped a Next.js/React + Capacitor iOS app (Turso, Google OAuth, Stripe) backed by <strong>300</strong> automated tests.</li>
-            <li>Built a <strong>143</strong>-species field guide with Python/PIL image curation and GBIF range-map pipelines.</li>
-          </ul>
-          <p class="tags mono">node.js · next.js · capacitor · python · computer vision</p>
+          <p class="src">Preprint, Nov 2026</p>
         </li>
       </ol>
     </section>
 
-    <section id="research" class="block reveal" aria-labelledby="research-h">
-      <h2 id="research-h" class="label mono"><span class="num">02</span>research</h2>
-      <ol class="entries">
-        <li class="entry">
-          <div class="entry-head">
-            <img class="logo" src="/public/logos/mit-csail-logo.png" alt="" width="28" height="28">
-            <div class="entry-title">
-              <h3><a href="https://www.csail.mit.edu/">MIT CSAIL</a></h3>
-              <p class="role">Researcher, AI for Science &amp; Mathematics</p>
-            </div>
-            <p class="when mono">nov 2026 — now</p>
-          </div>
-          <div class="prose">
-            <p>I work on AI for math: getting machine learning models to write proofs that can actually be checked. A lot of that is formalization, which means rewriting a math problem in a proof assistant so a computer can verify every step.</p>
-            <p>From there, I look at how models can search for proofs in that setting. It’s a nice place to do ML research because the answer is never fuzzy: the proof either checks or it doesn’t.</p>
-          </div>
-        </li>
-        <li class="entry">
-          <div class="entry-head">
-            <img class="logo" src="/public/logos/claude.png" alt="" width="28" height="28">
-            <div class="entry-title">
-              <h3>Independent</h3>
-              <p class="role">Open problems in mathematics, with Claude</p>
-            </div>
-            <p class="when mono">now</p>
-          </div>
-          <div class="prose">
-            <p>In my free time I work on open math problems with Claude. I use it to try small cases, look for patterns or counterexamples, and talk through ideas for a proof, then go back and check the arguments carefully myself.</p>
-            <p>Most of these problems won’t be solved in one sitting, so I keep track of partial progress too: special cases that work out, simpler versions of the problem, and approaches that didn’t pan out.</p>
-          </div>
-        </li>
-        <li class="entry">
-          <div class="entry-head">
-            <img class="logo" src="/public/logos/utoronto.ca.png" alt="" width="28" height="28">
-            <div class="entry-title">
-              <h3><a href="https://www.math.toronto.edu/">University of Toronto</a></h3>
-              <p class="role">Research Assistant, Harmonic Analysis · Dept. of Mathematics</p>
-            </div>
-            <p class="when mono">jun — sep 2026</p>
-          </div>
-          <div class="prose">
-            <p>Research in harmonic analysis on maximal averages: operators that take, at each point, the largest average of a function over a whole family of shapes, such as spheres of every radius. The central question is for which exponents <i class="math">p</i> these operators stay bounded on <i class="math">L<sup>p</sup></i>. I investigated those bounds with Littlewood–Paley theory, which splits a function into pieces at different frequency scales, and Calderón–Zygmund theory, which controls the singular parts that are left over.</p>
-            <p>Alongside that, I surveyed <strong>40+</strong> papers on Fourier restriction, a closely related problem about how the Fourier transform of a function behaves on curved surfaces like spheres and paraboloids. To ground the theory, I wrote NumPy checks of conjectured decay rates for oscillatory integrals, testing numerically whether the predicted rates actually held.</p>
-          </div>
-        </li>
-        <li class="entry">
-          <div class="entry-head">
-            <img class="logo round" src="/public/logos/steminate.png" alt="" width="28" height="28">
-            <div class="entry-title">
-              <h3>STEMinate</h3>
-              <p class="role">Research Intern, Brain–Computer Interfaces</p>
-            </div>
-            <p class="when mono">apr — aug 2025</p>
-          </div>
-          <div class="prose">
-            <p>Sole author of <cite>Dream Engineering</cite>, guided by researchers from Neuralink and the University of Michigan. The paper reviews how brain–computer interfaces, neurostimulation and sensory cues can detect, influence and record dreams, drawing on 50 sources across sleep neuroscience, neural engineering, clinical psychology and neuroethics. It evaluates the main techniques available today, from decoding sleep imagery and replaying sound cues to closed-loop stimulation and real-time communication with lucid dreamers, along with their uses in nightmare treatment, skill learning and creativity.</p>
-            <p>Because shaping what someone experiences while asleep raises hard questions, the paper also examines consent, mental privacy and the risks of frequent lucid-dream induction, alongside recent neural-data laws and UNESCO’s neurotechnology ethics guidance. It closes by proposing a consent-based, closed-loop system design and a pilot study to test it.</p>
-          </div>
-          <a class="paper" href="https://doi.org/10.5281/zenodo.24373952">
-            <span class="paper-kind mono">paper</span>
-            <span class="paper-title">Dream Engineering</span>
-            <span class="paper-meta mono">doi:10.5281/zenodo.24373952 ↗</span>
-          </a>
-        </li>
-      </ol>
-    </section>
+    <section id="projects" class="block" aria-labelledby="projects-h">
+      <div class="block-head"><h2 id="projects-h">Projects</h2><a href="/projects.html">All projects</a></div>
+      <div class="shots">
+        <article>
+          <pre class="code" aria-label="TinyTorch code sample"><i>// run GPT-2, no dependencies</i>
+<b>auto</b> model = nn::load_pretrained("gpt2");
+Tokenizer tok = Tokenizer::load("gpt2");
+model->quantize_int8();
 
-    <section id="projects" class="block reveal" aria-labelledby="projects-h">
-      <h2 id="projects-h" class="label mono"><span class="num">03</span>projects</h2>
-      <div class="projects">
-        <article class="project">
-          <div class="project-head">
-            <h3><a href="https://github.com/Krishiv-Vaid/tinytorch" target="_blank" rel="noopener noreferrer">TinyTorch</a></h3>
-            <span class="badge mono"><span class="pulse" aria-hidden="true"></span>active</span>
-          </div>
-          <p>A deep learning framework from scratch: autodiff to any order, hand-written AVX2/AVX-512 kernels, a graph compiler, and GPT-2 and Llama models that load real checkpoints and reproduce PyTorch’s outputs. Matmul runs at <strong>0.9–1.2×</strong> the speed of OpenBLAS (4 threads, square matrices of 128–2048), and attention over 4,096 tokens is <strong>3.2×</strong> faster than the textbook version, with a peak of 16 MiB instead of 840. 161 C++ tests in GitHub Actions CI.</p>
-          <p class="tags mono">c++20 · python · avx2 · cmake</p>
+<b>auto</b> out = nn::generate(*model,
+    {tok.encode("The meaning of life is")},
+    {.max_new_tokens = 40, .top_p = 0.95});
+std::cout &lt;&lt; tok.decode(out[0]);</pre>
+          <h3><a href="/projects.html#tinytorch">TinyTorch</a></h3>
+          <p>A deep learning framework in C++20. It runs GPT-2 and Llama-style models and reproduces PyTorch’s outputs.</p>
         </article>
-        <article class="project has-viz">
-          <div class="project-body">
-            <div class="project-head">
-              <h3><a href="https://github.com/Krishiv-Vaid/double-pendulum" target="_blank" rel="noopener noreferrer">Double Pendulum</a></h3>
-            </div>
-            <p>Lagrangian dynamics with RK4 and adaptive RK45/DOP853 integrators (<strong>1.9×10<sup>−7</sup></strong> energy error), plus Lyapunov, Poincaré and multiprocess chaos-map tools (<strong>3.6×</strong> speedup). 150 tests in GitHub Actions CI.</p>
-            <p class="tags mono">python · numpy · scipy · matplotlib · pytest</p>
-          </div>
-          <figure class="viz">
-            <canvas id="pendulum" width="240" height="240" role="img" aria-label="A live double pendulum simulation tracing a chaotic path"></canvas>
-          </figure>
+        <article>
+          <div class="shot"><img src="/public/images/endgame.webp" width="1600" height="975" alt="Endgame’s analysis board showing a chess position and its three best lines"></div>
+          <h3><a href="/projects.html#endgame">Endgame</a></h3>
+          <p>A chess engine I measured at 3246 ± 29 on the CCRL Blitz scale. It plays in your browser.</p>
         </article>
-        <article class="project">
-          <div class="project-head">
-            <h3><a href="https://centsible-ca.netlify.app/">Centsible</a></h3>
-            <span class="badge badge-win mono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>winner · bhss hackathon</span>
-          </div>
-          <p>A budgeting app for teens. Enter your job, wage and hours to estimate your paycheque (Ontario minimum wage, EI, CPP and tax built in), then track spending and save toward goals. Login streaks, points and badges make saving stick, and an AI money coach can answer questions about your plan.</p>
-          <p class="tags mono">javascript · chart.js · netlify<a class="live" href="https://centsible-ca.netlify.app/">live site ↗</a></p>
+        <article>
+          <div class="shot"><img src="/public/images/tablin.webp" width="1180" height="720" alt="Tablin’s focus timer, with its round orange mascot in a party hat"></div>
+          <h3><a href="/projects.html#tablin">Tablin</a></h3>
+          <p>A Chrome extension with a small creature that walks over and closes your distracting tabs.</p>
         </article>
       </div>
     </section>
 
-    <section id="about" class="block reveal" aria-labelledby="about-h">
-      <h2 id="about-h" class="label mono"><span class="num">04</span>about</h2>
-      <dl class="facts">
-        <div>
-          <dt class="mono">education</dt>
-          <dd>B.Math at the <a href="https://uwaterloo.ca/">University of Waterloo</a>, intended double major in Computer Science and Statistics.</dd>
-        </div>
-        <div>
-          <dt class="mono">languages</dt>
-          <dd>Python, TypeScript, JavaScript, C++, Java, SQL, Ruby, LaTeX</dd>
-        </div>
-        <div>
-          <dt class="mono">frameworks</dt>
-          <dd>React, Next.js, Gatsby, Node.js, Capacitor, Tailwind, NumPy, SciPy, Matplotlib</dd>
-        </div>
-        <div>
-          <dt class="mono">data &amp; cloud</dt>
-          <dd>PostgreSQL, Supabase, SQLite (Turso), Vercel, Cloudflare Pages, Render, Stripe</dd>
-        </div>
-        <div>
-          <dt class="mono">tools</dt>
-          <dd>Git, GitHub Actions, Playwright, Storybook, pytest, ruff, ESLint</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section id="interests" class="block reveal" aria-labelledby="interests-h">
-      <h2 id="interests-h" class="label mono"><span class="num">05</span>interests</h2>
-      <p class="interests-lede">I’ve been playing chess since I was 3. I also play soccer, poker, Dota 2 and table tennis, and I like hiking and outdoor photography.</p>
-      <div class="stats">
-        <div class="stat">
-          <span class="stat-n">2562</span>
-          <span class="stat-txt"><span class="stat-k mono">chess</span><span class="stat-l">peak elo</span></span>
-        </div>
-        <div class="stat">
-          <span class="stat-n">5.70<small>s</small></span>
-          <span class="stat-txt"><span class="stat-k mono">speedcubing</span><span class="stat-l">personal best solve</span></span>
-        </div>
-      </div>
+    <section id="work" class="block" aria-labelledby="work-h">
+      <div class="block-head"><h2 id="work-h">Experience</h2><a href="/experience.html">Details</a></div>
+      <ul class="roles">
+        <li><span class="org">Perimeter Institute for Theoretical Physics</span><span class="role">Research</span><span class="when">Now</span></li>
+        <li><span class="org">Waterloo Rocketry</span><span class="role">Software Engineer</span><span class="when">Sep 2026 – now</span></li>
+        <li><span class="org">USAMO Guide</span><span class="role">Software Engineer</span><span class="when">Aug 2026 – now</span></li>
+        <li><span class="org">University of Toronto</span><span class="role">Research Assistant, Harmonic Analysis</span><span class="when">Jun – Sep 2026</span></li>
+        <li><span class="org">Orangutany</span><span class="role">Machine Learning Engineer</span><span class="when">Apr – Aug 2026</span></li>
+      </ul>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap foot-inner">
-      <div class="foot-row">
-        <p class="foot-copy">© <span id="year">2026</span> Krishiv Vaid <a class="totop mono" href="#main">top ↑</a></p>
-        <p class="visits mono" id="visits" aria-live="polite">
-          <svg class="mark mark-foot" viewBox="-33 -1072 1542 1111" aria-hidden="true"><path class="mark-glyph" d="M690 -740V-632H580V0H454V-158Q428 -119 384.5 -97.0Q341 -75 285 -75Q217 -75 165.5 -105.5Q114 -136 86.5 -190.0Q59 -244 59 -314Q59 -381 87.0 -434.0Q115 -487 166.5 -516.5Q218 -546 285 -546Q342 -546 385.0 -524.0Q428 -502 454 -463V-632H-21V-740ZM454 -309V-310Q454 -364 418.5 -403.0Q383 -442 319 -442Q261 -442 223.5 -406.0Q186 -370 186 -311Q186 -251 223.5 -214.5Q261 -178 319 -178Q362 -178 392.5 -197.0Q423 -216 438.5 -246.0Q454 -276 454 -309ZM578 -737H468Q405 -780 378.0 -795.0Q351 -810 325.0 -814.0Q299 -818 241 -818H191V-899H238Q294 -899 321.0 -895.5Q348 -892 375.5 -878.5Q403 -865 444 -833Q406 -901 375.0 -932.0Q344 -963 316.5 -970.5Q289 -978 243 -978H191V-1060H241Q321 -1060 362.5 -1042.5Q404 -1025 450.5 -960.0Q497 -895 578 -737ZM861 -301Q861 -246 894.0 -213.5Q927 -181 982 -181Q1027 -181 1059.5 -209.0Q1092 -237 1092 -289H1211V27H1085V-138Q1063 -109 1027.0 -93.5Q991 -78 945 -78Q885 -78 836.0 -104.0Q787 -130 758.0 -181.0Q729 -232 729 -305Q729 -380 763.5 -433.5Q798 -487 858.5 -514.0Q919 -541 996 -541H1046V-632H649V-740H1302L1301 -632H1176V-430H1009Q943 -430 902.0 -396.0Q861 -362 861 -301Z"/><circle class="mark-dot" cx="1411" cy="-75" r="84"/></svg>
-          <span class="visits-l">visitor</span>
-          <span class="odo" aria-hidden="true"></span>
-          <span class="sr" id="visits-sr"></span>
-        </p>
-      </div>
+      <p>© 2026 Krishiv Vaid</p>
+      <p class="visits" id="visits" aria-live="polite">Visitor <span class="odo" aria-hidden="true"></span><span class="sr" id="visits-sr"></span></p>
+      <p class="foot-links">
+        <a href="mailto:kvaid@uwaterloo.ca">Email</a>
+        <a href="https://github.com/Krishiv-Vaid">GitHub</a>
+        <a href="https://www.linkedin.com/in/krishiv-vaid">LinkedIn</a>
+        <a href="https://x.com/krishiv_v22">X</a>
+        <a href="https://orcid.org/0009-0008-0402-5703">ORCID</a>
+      </p>
     </div>
   </footer>
 </body>

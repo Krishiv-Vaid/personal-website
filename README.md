@@ -12,16 +12,21 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 | File | What it is |
 | --- | --- |
-| `index.html` | All page content: hero, work, research, projects, about |
+| `index.html` | Home: intro, live figure, short lists of papers, projects and roles |
+| `research.html` | Papers in full, then research positions |
+| `projects.html` | Every project, with links and images |
+| `experience.html` | Work, background, interests |
 | `css/styles.css` | Design tokens (light and dark) at the top, then components |
-| `js/main.js` | Theme toggle, scroll reveal, Toronto clock, visitor-counter display, double-pendulum canvas |
+| `js/main.js` | Theme toggle, visitor-counter display, double-pendulum canvas |
+| `js/bins.js` | The figure of optimal solutions from *Sorting Pairs in Bins*, with the solution data for 3 to 39 bins |
 | `public/vaid-icon.svg` | The **वैद.** mark: वैद set in Poppins SemiBold and converted to an SVG path, plus the blue accent dot |
+| `public/images/` | Project screenshots and the social preview |
+| `public/logos/` | Small org logos |
 | `counter/` | Cloudflare Worker behind the visitor counter |
-| `public/logos/` | Small org logos used inline |
 | `404.html` | Not-found page |
-| `experience.html`, `projects.html`, … | Redirects so old URLs still land on the right section |
+| `resume.html`, `projects/*.html`, … | Redirects so old URLs still land somewhere useful |
 
-To edit content, change the text in `index.html` directly. Each section is a `<section class="block">`, and each role is an `<li class="entry">`.
+To edit content, change the text in the HTML directly. The header and footer are repeated in each page, so change them in all of them. When you edit the CSS or a script, bump its `?v=` number in every page.
 
 ## Theme
 
@@ -29,7 +34,7 @@ The theme follows the system setting until the visitor clicks the toggle. After 
 
 ## Visitor counter
 
-Every page load, including a reload, adds one visit. The counter runs on a Cloudflare Worker (`counter/`), with a single Durable Object holding the count, so increments are atomic and a request takes about 50 ms.
+Every load of the home page, including a reload, adds one visit. The other pages don't count, so browsing the site isn't counted several times. The counter runs on a Cloudflare Worker (`counter/`), with a single Durable Object holding the count, so increments are atomic and a request takes about 50 ms.
 
 - The request is sent from an inline script in `<head>` (`window.__visit`), so it doesn't wait for CSS, fonts or `main.js`. `main.js` only renders the result.
 - Only krishvaid.me can bump the real count. Pages served from localhost count into a separate `dev` counter, and any other origin gets a 403.
