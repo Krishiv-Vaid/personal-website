@@ -5,25 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Not found · Krishiv Vaid</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/public/vaid-icon.svg?v=3" type="image/svg+xml">
   <link rel="icon" href="/public/favicon-32.png?v=3" type="image/png" sizes="32x32">
-  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
+  <link rel="apple-touch-icon" href="/public/apple-touch-icon.png?v=3">
+  <!-- Set the theme before first paint so there is no flash. -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&family=Newsreader:opsz,wght@6..72,400&display=swap">
-  <link rel="stylesheet" href="/css/styles.css">
-  <style>
-    .lost { min-height: 100vh; display: grid; place-content: center; gap: 20px; padding: 24px; }
-    .lost .mark { width: 56px; height: 40px; }
-    .lost h1 { margin: 0; }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..500;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&text=%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%BF%E0%A4%B5%20%E0%A4%B5%E0%A5%88%E0%A4%A6&display=swap">
+  <link rel="stylesheet" href="/css/styles.css?v=17">
+  <script src="/js/main.js?v=9" defer></script>
 </head>
 <body>
-  <main class="lost wrap">
-    <a href="/" aria-label="Home"><svg class="mark mark-404" viewBox="-33 -1072 1542 1111" aria-hidden="true"><path class="mark-glyph" d="M690 -740V-632H580V0H454V-158Q428 -119 384.5 -97.0Q341 -75 285 -75Q217 -75 165.5 -105.5Q114 -136 86.5 -190.0Q59 -244 59 -314Q59 -381 87.0 -434.0Q115 -487 166.5 -516.5Q218 -546 285 -546Q342 -546 385.0 -524.0Q428 -502 454 -463V-632H-21V-740ZM454 -309V-310Q454 -364 418.5 -403.0Q383 -442 319 -442Q261 -442 223.5 -406.0Q186 -370 186 -311Q186 -251 223.5 -214.5Q261 -178 319 -178Q362 -178 392.5 -197.0Q423 -216 438.5 -246.0Q454 -276 454 -309ZM578 -737H468Q405 -780 378.0 -795.0Q351 -810 325.0 -814.0Q299 -818 241 -818H191V-899H238Q294 -899 321.0 -895.5Q348 -892 375.5 -878.5Q403 -865 444 -833Q406 -901 375.0 -932.0Q344 -963 316.5 -970.5Q289 -978 243 -978H191V-1060H241Q321 -1060 362.5 -1042.5Q404 -1025 450.5 -960.0Q497 -895 578 -737ZM861 -301Q861 -246 894.0 -213.5Q927 -181 982 -181Q1027 -181 1059.5 -209.0Q1092 -237 1092 -289H1211V27H1085V-138Q1063 -109 1027.0 -93.5Q991 -78 945 -78Q885 -78 836.0 -104.0Q787 -130 758.0 -181.0Q729 -232 729 -305Q729 -380 763.5 -433.5Q798 -487 858.5 -514.0Q919 -541 996 -541H1046V-632H649V-740H1302L1301 -632H1176V-430H1009Q943 -430 902.0 -396.0Q861 -362 861 -301Z"/><circle class="mark-dot" cx="1411" cy="-75" r="84"/></svg></a>
-    <p class="mono muted" style="font-size:13px">error 404</p>
-    <h1>Nothing here.</h1>
-    <p class="mono" style="font-size:13px"><a href="/" style="border-bottom:1px solid var(--line)">← back to krishvaid.me</a></p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap top-inner">
+      <a class="brand" href="/" aria-label="Krishiv Vaid, home"><svg class="mark" viewBox="-33 -1072 1542 1111" aria-hidden="true"><path class="mark-glyph" d="M690 -740V-632H580V0H454V-158Q428 -119 384.5 -97.0Q341 -75 285 -75Q217 -75 165.5 -105.5Q114 -136 86.5 -190.0Q59 -244 59 -314Q59 -381 87.0 -434.0Q115 -487 166.5 -516.5Q218 -546 285 -546Q342 -546 385.0 -524.0Q428 -502 454 -463V-632H-21V-740ZM454 -309V-310Q454 -364 418.5 -403.0Q383 -442 319 -442Q261 -442 223.5 -406.0Q186 -370 186 -311Q186 -251 223.5 -214.5Q261 -178 319 -178Q362 -178 392.5 -197.0Q423 -216 438.5 -246.0Q454 -276 454 -309ZM578 -737H468Q405 -780 378.0 -795.0Q351 -810 325.0 -814.0Q299 -818 241 -818H191V-899H238Q294 -899 321.0 -895.5Q348 -892 375.5 -878.5Q403 -865 444 -833Q406 -901 375.0 -932.0Q344 -963 316.5 -970.5Q289 -978 243 -978H191V-1060H241Q321 -1060 362.5 -1042.5Q404 -1025 450.5 -960.0Q497 -895 578 -737ZM861 -301Q861 -246 894.0 -213.5Q927 -181 982 -181Q1027 -181 1059.5 -209.0Q1092 -237 1092 -289H1211V27H1085V-138Q1063 -109 1027.0 -93.5Q991 -78 945 -78Q885 -78 836.0 -104.0Q787 -130 758.0 -181.0Q729 -232 729 -305Q729 -380 763.5 -433.5Q798 -487 858.5 -514.0Q919 -541 996 -541H1046V-632H649V-740H1302L1301 -632H1176V-430H1009Q943 -430 902.0 -396.0Q861 -362 861 -301Z"/><circle class="mark-dot" cx="1411" cy="-75" r="84"/></svg></a>
+      <nav class="nav" aria-label="Main">
+        <a href="/research.html">Research</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/experience.html">Experience</a>
+      </nav>
+      <button class="theme" type="button" id="theme-toggle" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="moon-cut"><rect width="24" height="24" fill="#fff"/><circle class="theme-cut" cx="24" cy="4" r="7" fill="#000"/></mask>
+          <circle class="theme-core" cx="12" cy="12" r="5" mask="url(#moon-cut)"/>
+          <g class="theme-rays"><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/></g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="lost">
+      <h1>Nothing here.</h1>
+      <p>This page doesn’t exist, or it moved. Try the <a href="/">home page</a>.</p>
+    </div>
   </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p>© 2026 Krishiv Vaid</p>
+      <p class="foot-links">
+        <a href="mailto:kvaid@uwaterloo.ca">Email</a>
+        <a href="https://github.com/Krishiv-Vaid">GitHub</a>
+        <a href="https://www.linkedin.com/in/krishiv-vaid">LinkedIn</a>
+        <a href="https://x.com/krishiv_v22">X</a>
+        <a href="https://orcid.org/0009-0008-0402-5703">ORCID</a>
+      </p>
+    </div>
+  </footer>
 </body>
 </html>
