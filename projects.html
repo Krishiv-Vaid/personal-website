@@ -32,8 +32,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..500;1,400&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&text=%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%BF%E0%A4%B5%20%E0%A4%B5%E0%A5%88%E0%A4%A6&display=swap">
-  <link rel="stylesheet" href="/css/styles.css?v=17">
-  <script src="/js/main.js?v=9" defer></script>
+  <link rel="stylesheet" href="/css/styles.css?v=18">
+  <script src="/js/main.js?v=10" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -69,6 +69,7 @@
           <p>It has automatic differentiation to any order, hand-written AVX2 and AVX-512 kernels, and a graph compiler. It loads real GPT-2 and Llama-style checkpoints and matches PyTorch’s 32-token greedy continuations exactly.</p>
           <p>Matrix multiplication runs at <strong>0.9–1.2×</strong> the speed of OpenBLAS (4 threads, square matrices of 128–2048). Attention over 4,096 tokens is <strong>3.2×</strong> faster than the textbook version and peaks at 16 MiB instead of 840.</p>
         </div>
+        <p class="aside">Its scheduler can prove that no other order of operations would use less memory. It agrees with brute force on 400 random graphs.</p>
         <p class="tech">C++20, Python, AVX-512, CMake. 161 test cases.</p>
         <p class="go"><a href="https://github.com/Krishiv-Vaid/tinytorch">Source</a></p>
       </div>
@@ -91,6 +92,7 @@ std::cout &lt;&lt; tok.decode(out[0]);</pre>
           <p>I measured version 2.0 at <strong>3246 ± 29</strong> on the CCRL Blitz scale, over 600 games against engines with published ratings. It isn’t an official CCRL rating.</p>
           <p>Its neural network learned only from the engine’s own games, and is worth 81 ± 20 Elo over the hand-written evaluation it replaced. The whole engine compiles to WebAssembly, so there is nothing to install.</p>
         </div>
+        <p class="aside">One early 520-game test includes 8 losses that had nothing to do with chess: the laptop went to sleep.</p>
         <p class="tech">C++20, NNUE, WebAssembly, Python</p>
         <p class="go"><a href="https://krishiv-vaid.github.io/endgame/">Play it</a><a href="https://krishiv-vaid.github.io/endgame/review.html">Review a game</a><a href="https://github.com/Krishiv-Vaid/endgame">Source</a></p>
       </div>
@@ -105,6 +107,7 @@ std::cout &lt;&lt; tok.decode(out[0]);</pre>
           <p>Open Instagram or YouTube and, after a few seconds, a small round creature heads for the close button. Pull it back and it slingshots forward when you let go.</p>
           <p>It also keeps you company through focus sessions, with streaks, achievements and hats to earn. Everything stays on your computer: no accounts, analytics or network requests.</p>
         </div>
+        <p class="aside">Keep reopening distracting sites and Tablin gets quicker. By the third time it runs, and by the fifth it’s at top speed.</p>
         <p class="tech">Chrome extension, Manifest V3</p>
         <p class="go"><a href="https://github.com/Krishiv-Vaid/tablin">Source</a></p>
       </div>
@@ -114,14 +117,15 @@ std::cout &lt;&lt; tok.decode(out[0]);</pre>
     <article class="project" id="double-pendulum">
       <div>
         <h2>Double Pendulum</h2>
-        <p class="what">A laboratory for chaos, running live beside this text.</p>
+        <p class="what">A laboratory for chaos, running live on this page.</p>
         <div class="txt">
           <p>The equations of motion come from a Lagrangian, integrated with RK4 and adaptive RK45 and DOP853 to an energy error of <strong>1.9 × 10<sup>−7</sup></strong>. It estimates Lyapunov exponents, computes Poincaré sections and maps chaos over initial conditions.</p>
         </div>
+        <p class="aside">The two pendulums here start 0.001 radians apart. Watch how long they agree.</p>
         <p class="tech">Python, NumPy, SciPy, Matplotlib. 150 tests.</p>
         <p class="go"><a href="https://krishiv-vaid.github.io/double-pendulum/">Try it</a><a href="https://github.com/Krishiv-Vaid/double-pendulum">Source</a></p>
       </div>
-      <figure class="pend"><canvas id="pendulum" width="400" height="400" role="img" aria-label="A live double pendulum tracing a chaotic path"></canvas></figure>
+      <figure class="pend"><canvas id="pendulum" width="400" height="400" role="img" aria-label="Two live double pendulums that start almost identically and drift apart"></canvas><button class="again" type="button" id="again">Release again</button></figure>
     </article>
 
     <article class="project" id="centsible">
@@ -131,6 +135,7 @@ std::cout &lt;&lt; tok.decode(out[0]);</pre>
         <div class="txt">
           <p>Pick a job and hours to see what you’ll actually take home, with Ontario minimum wage, EI, CPP and income tax built in. Then budget your spending and find out when you can afford what you’re saving for.</p>
         </div>
+        <p class="aside">Savers level up through Canadian money: Penny, Nickel, Dime, Quarter, Loonie, Toonie, Gold Maple.</p>
         <p class="tech">React, Vite, Netlify</p>
         <p class="go"><a href="https://centsible-ca.netlify.app/">Open it</a><a href="https://github.com/Krishiv-Vaid/centsible">Source</a></p>
       </div>
