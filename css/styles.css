@@ -155,8 +155,11 @@ figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--m
 .project .what { margin-top: 10px; font-size: 19px; line-height: 1.45; color: var(--fg); }
 .project .txt { margin-top: 16px; display: grid; gap: 12px; }
 .project .tech { margin-top: 16px; }
-.pend { max-width: 400px; width: 100%; aspect-ratio: 1; margin: 0 auto; }
-.pend canvas { width: 100%; height: 100%; }
+.aside { margin-top: 18px; font: 400 19px/1.45 var(--serif); color: var(--accent); }
+.again { display: block; margin: 12px auto 0; padding: 8px 12px; border: 0; background: none; color: var(--fg); font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
+.again:hover { color: var(--accent); }
+.pend { max-width: 400px; width: 100%; margin: 0 auto; }
+.pend canvas { width: 100%; height: auto; aspect-ratio: 1; }
 
 /* ---------- about ---------- */
 .facts > div { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 4px 48px; padding: 16px 0; border-top: 1px solid var(--line); }

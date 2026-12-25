@@ -71,15 +71,20 @@
   function pendulum(cv) {
     const ctx = cv.getContext('2d');
     const g = 9.81, L1 = 1, L2 = 1, M1 = 1, M2 = 1;
-    let s = [2.2 + Math.random() * 0.4, 0, 2.7 + Math.random() * 0.4, 0]; // θ1, ω1, θ2, ω2
-    const trail = [];
     const MAX_TRAIL = 520;
+    // Two pendulums, 0.001 rad apart. State: θ1, ω1, θ2, ω2.
+    let pair = [];
+    function release() {
+      const a = 2.2 + Math.random() * 0.4, b = 2.7 + Math.random() * 0.4;
+      pair = [{ s: [a + 0.001, 0, b, 0], trail: [], color: 'muted' }, { s: [a, 0, b, 0], trail: [], color: 'accent' }];
+    }
+    release();
     let colors = {};
     let size = 0, dpr = 1;
 
     function readColors() {
       const cs = getComputedStyle(root);
-      colors = { fg: cs.getPropertyValue('--fg').trim(), accent: cs.getPropertyValue('--accent').trim() };
+      colors = { fg: cs.getPropertyValue('--fg').trim(), accent: cs.getPropertyValue('--accent').trim(), muted: cs.getPropertyValue('--muted').trim() };
     }
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -96,58 +101,59 @@
         + w2 * w2 * L2 * M2 * Math.cos(d))) / (L2 * den);
       return [w1, a1, w2, a2];
     }
-    function rk4(h) {
+    function rk4(s, h) {
       const add = (a, b, k) => a.map((v, i) => v + b[i] * k);
       const k1 = deriv(s);
       const k2 = deriv(add(s, k1, h / 2));
       const k3 = deriv(add(s, k2, h / 2));
       const k4 = deriv(add(s, k3, h));
-      s = s.map((v, i) => v + (h / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+      return s.map((v, i) => v + (h / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
     }
-    function positions() {
-      const r = size * 0.22;
-      const cx = size / 2, cy = size / 2;
-      const x1 = cx + r * Math.sin(s[0]), y1 = cy + r * Math.cos(s[0]);
-      const x2 = x1 + r * Math.sin(s[2]), y2 = y1 + r * Math.cos(s[2]);
-      return { cx, cy, x1, y1, x2, y2 };
+    // Trails are kept in units of canvas size, so they survive a resize.
+    function positions(s) {
+      const r = 0.22, c = 0.5;
+      const x1 = c + r * Math.sin(s[0]), y1 = c + r * Math.cos(s[0]);
+      return { c, x1, y1, x2: x1 + r * Math.sin(s[2]), y2: y1 + r * Math.cos(s[2]) };
     }
     function step() {
-      for (let i = 0; i < 6; i++) rk4(1 / 360);
-      const p = positions();
-      trail.push([p.x2, p.y2]);
-      if (trail.length > MAX_TRAIL) trail.shift();
+      for (const p of pair) {
+        for (let i = 0; i < 6; i++) p.s = rk4(p.s, 1 / 360);
+        const q = positions(p.s);
+        p.trail.push([q.x2, q.y2]);
+        if (p.trail.length > MAX_TRAIL) p.trail.shift();
+      }
     }
     function draw() {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, size, size);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      // Fading trail: older segments are fainter.
-      const chunks = 26;
-      const per = Math.ceil(trail.length / chunks);
-      ctx.strokeStyle = colors.accent;
-      ctx.lineWidth = 1.1;
-      for (let c = 0; c < chunks; c++) {
-        const start = c * per, end = Math.min(trail.length, start + per + 1);
-        if (end - start < 2) continue;
-        ctx.globalAlpha = Math.pow((c + 1) / chunks, 1.6) * 0.85;
+      const k = size * dpr, px = 1 / size;
+      ctx.setTransform(k, 0, 0, k, 0, 0);
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.lineCap = ctx.lineJoin = 'round';
+      const dot = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r * px, 0, Math.PI * 2); ctx.fill(); };
+      for (const { s, trail, color } of pair) {
+        // Fading trail: older segments are fainter.
+        const chunks = 26, per = Math.ceil(trail.length / chunks);
+        ctx.strokeStyle = colors[color];
+        ctx.lineWidth = 1.2 * px;
+        for (let c = 0; c < chunks; c++) {
+          const start = c * per, end = Math.min(trail.length, start + per + 1);
+          if (end - start < 2) continue;
+          ctx.globalAlpha = Math.pow((c + 1) / chunks, 1.6) * 0.85;
+          ctx.beginPath();
+          ctx.moveTo(...trail[start]);
+          for (let i = start + 1; i < end; i++) ctx.lineTo(...trail[i]);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        const p = positions(s);
+        ctx.strokeStyle = ctx.fillStyle = color === 'accent' ? colors.fg : colors.muted;
+        ctx.lineWidth = 1.5 * px;
         ctx.beginPath();
-        ctx.moveTo(trail[start][0], trail[start][1]);
-        for (let i = start + 1; i < end; i++) ctx.lineTo(trail[i][0], trail[i][1]);
+        ctx.moveTo(p.c, p.c); ctx.lineTo(p.x1, p.y1); ctx.lineTo(p.x2, p.y2);
         ctx.stroke();
+        dot(p.c, p.c, 2); dot(p.x1, p.y1, 4);
+        ctx.fillStyle = colors[color];
+        dot(p.x2, p.y2, 5);
       }
-      ctx.globalAlpha = 1;
-      const p = positions();
-      ctx.strokeStyle = colors.fg;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(p.cx, p.cy); ctx.lineTo(p.x1, p.y1); ctx.lineTo(p.x2, p.y2);
-      ctx.stroke();
-      ctx.fillStyle = colors.fg;
-      ctx.beginPath(); ctx.arc(p.cx, p.cy, 2, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(p.x1, p.y1, 3.6, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = colors.accent;
-      ctx.beginPath(); ctx.arc(p.x2, p.y2, 3.6, 0, Math.PI * 2); ctx.fill();
     }
 
     readColors();
@@ -155,11 +161,9 @@
     themeListeners.push(() => { readColors(); draw(); });
     addEventListener('resize', () => { resize(); draw(); });
 
-    if (reduceMotion) {
-      for (let i = 0; i < MAX_TRAIL; i++) step();
-      draw();
-      return;
-    }
+    const settle = () => { if (reduceMotion) for (let i = 0; i < MAX_TRAIL; i++) step(); draw(); };
+    document.getElementById('again').addEventListener('click', () => { release(); settle(); });
+    if (reduceMotion) { settle(); return; }
     let visible = false, raf = 0;
     const loop = () => { step(); draw(); raf = requestAnimationFrame(loop); };
     new IntersectionObserver(([e]) => {
