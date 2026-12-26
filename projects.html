@@ -16,15 +16,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="/public/favicon.svg?v=1" type="image/svg+xml">
-  <link rel="icon" href="/public/favicon-32.png?v=5" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/public/apple-touch-icon.png?v=5">
+  <link rel="icon" href="/public/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/public/favicon-32.png?v=6" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/public/apple-touch-icon.png?v=6">
   <!-- Set the theme before first paint so there is no flash. -->
   <script>
     (function () {
       var t = null;
       try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (t !== 'light' && t !== 'dark' && t !== 'ivory') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = t;
     })();
   </script>
@@ -32,26 +32,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..500;1,400&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&text=%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%BF%E0%A4%B5%20%E0%A4%B5%E0%A5%88%E0%A4%A6&display=swap">
-  <link rel="stylesheet" href="/css/styles.css?v=21">
-  <script src="/js/main.js?v=12" defer></script>
+  <link rel="stylesheet" href="/css/styles.css?v=22">
+  <script src="/js/main.js?v=13" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap top-inner">
-      <a class="brand" href="/" aria-label="Krishiv Vaid, home"><svg class="mark" viewBox="0 0 72 72" aria-hidden="true"><g class="mark-swing"><path class="vn" pathLength="1" style="--d:0.85s;--t:0.30s" d="M26.1 55.6C25.7 54.8 25.6 53.9 25.7 53.0C25.8 52.0 26.1 51.0 26.5 49.9C26.9 48.8 27.5 47.6 28.1 46.4C28.6 45.3 29.4 44.1 29.9 42.9C30.5 41.7 31.1 40.5 31.5 39.4C31.9 38.4 32.2 37.3 32.3 36.3C32.4 35.4 32.3 34.5 31.9 33.7"/><path class="vn" pathLength="1" style="--d:1.45s;--t:0.15s" d="M12.1 22.9C11.9 22.5 11.8 22.1 11.7 21.7C11.7 21.3 11.7 20.8 11.7 20.3C11.7 19.8 11.8 19.3 12.0 18.8C12.1 18.3 12.3 17.8 12.5 17.2C12.7 16.7 12.9 16.1 13.2 15.5C13.5 15.0 13.8 14.4 14.1 13.8C14.4 13.2 14.7 12.6 15.0 12.0"/><path class="vn" pathLength="1" style="--d:1.15s;--t:0.30s" d="M40.1 33.7C40.4 33.0 41.0 32.3 41.7 31.7C42.4 31.1 43.4 30.6 44.5 30.1C45.5 29.6 46.8 29.3 48.1 28.9C49.3 28.5 50.7 28.2 51.9 27.8C53.2 27.4 54.5 27.0 55.5 26.6C56.6 26.1 57.6 25.6 58.3 25.0C59.0 24.4 59.6 23.7 59.9 22.9"/><path class="vv" d="M15 12L36 61L57 12"/><path class="vn" pathLength="1" style="--d:0.70s;--t:0.15s" d="M36.0 61.0C35.4 60.8 34.7 60.6 34.1 60.4C33.4 60.3 32.8 60.1 32.2 59.9C31.6 59.7 31.0 59.4 30.5 59.2C29.9 59.0 29.4 58.8 29.0 58.5C28.5 58.2 28.1 58.0 27.7 57.7C27.3 57.4 27.0 57.0 26.7 56.7C26.5 56.3 26.2 56.0 26.1 55.6"/><path class="vn" pathLength="1" style="--d:1.15s;--t:0.30s" d="M31.9 33.7C31.6 33.0 31.0 32.3 30.3 31.7C29.6 31.1 28.6 30.6 27.5 30.1C26.5 29.6 25.2 29.3 23.9 28.9C22.7 28.5 21.3 28.2 20.1 27.8C18.8 27.4 17.5 27.0 16.5 26.6C15.4 26.1 14.4 25.6 13.7 25.0C13.0 24.4 12.4 23.7 12.1 22.9"/><path class="vn" pathLength="1" style="--d:0.70s;--t:0.15s" d="M36.0 61.0C36.6 60.8 37.3 60.6 37.9 60.4C38.6 60.3 39.2 60.1 39.8 59.9C40.4 59.7 41.0 59.4 41.5 59.2C42.1 59.0 42.6 58.8 43.0 58.5C43.5 58.2 43.9 58.0 44.3 57.7C44.7 57.4 45.0 57.0 45.3 56.7C45.5 56.3 45.8 56.0 45.9 55.6"/><path class="vn" pathLength="1" style="--d:0.85s;--t:0.30s" d="M45.9 55.6C46.3 54.8 46.4 53.9 46.3 53.0C46.2 52.0 45.9 51.0 45.5 49.9C45.1 48.8 44.5 47.6 43.9 46.4C43.4 45.3 42.6 44.1 42.1 42.9C41.5 41.7 40.9 40.5 40.5 39.4C40.1 38.4 39.8 37.3 39.7 36.3C39.6 35.4 39.7 34.5 40.1 33.7"/><path class="vn" pathLength="1" style="--d:1.45s;--t:0.15s" d="M59.9 22.9C60.1 22.5 60.2 22.1 60.3 21.7C60.3 21.3 60.3 20.8 60.3 20.3C60.3 19.8 60.2 19.3 60.0 18.8C59.9 18.3 59.7 17.8 59.5 17.2C59.3 16.7 59.1 16.1 58.8 15.5C58.5 15.0 58.2 14.4 57.9 13.8C57.6 13.2 57.3 12.6 57.0 12.0"/><g transform="translate(26.1 55.6) rotate(205) scale(0.8)"><path class="lf" style="--d:0.90s" d="M0 0C2-5 8-6 12-2C8 3 3 3 0 0z"/></g><g transform="translate(40.1 33.7) rotate(205) scale(0.8)"><path class="lf" style="--d:1.20s" d="M0 0C2-5 8-6 12-2C8 3 3 3 0 0z"/></g><g transform="translate(59.9 22.9) rotate(-25) scale(0.75)"><path class="lf" style="--d:1.50s" d="M0 0C2-5 8-6 12-2C8 3 3 3 0 0z"/></g><g transform="translate(12.1 22.9) rotate(205) scale(0.7)"><path class="lf" style="--d:1.50s" d="M0 0C2-5 8-6 12-2C8 3 3 3 0 0z"/></g><g transform="translate(14.0 11.0) scale(1.22)"><g class="fl pk" style="--d:1.60s"><circle cx="0.0" cy="-4.0" r="3.1"/><circle cx="3.8" cy="-1.2" r="3.1"/><circle cx="2.4" cy="3.2" r="3.1"/><circle cx="-2.4" cy="3.2" r="3.1"/><circle cx="-3.8" cy="-1.2" r="3.1"/><circle class="eye-y" r="2.3"/></g></g><g transform="translate(58.0 12.0) scale(1.0)"><g class="fl lv" style="--d:1.70s"><circle cx="0.0" cy="-4.0" r="3.1"/><circle cx="3.8" cy="-1.2" r="3.1"/><circle cx="2.4" cy="3.2" r="3.1"/><circle cx="-2.4" cy="3.2" r="3.1"/><circle cx="-3.8" cy="-1.2" r="3.1"/><circle class="eye-y" r="2.3"/></g></g><g transform="translate(46.9 55.6) scale(0.72)"><g class="fl pk" style="--d:1.15s"><circle cx="0.0" cy="-4.0" r="3.1"/><circle cx="3.8" cy="-1.2" r="3.1"/><circle cx="2.4" cy="3.2" r="3.1"/><circle cx="-2.4" cy="3.2" r="3.1"/><circle cx="-3.8" cy="-1.2" r="3.1"/><circle class="eye-y" r="2.3"/></g></g></g></svg></a>
+      <a class="brand" href="/" aria-label="Krishiv Vaid, home"><svg class="mark" viewBox="0 0 72 72" aria-hidden="true"><g class="mark-swing"><path class="vn" pathLength="1" style="--d:0.85s;--t:0.30s" d="M25.7 55.7C25.4 55.0 25.3 54.1 25.4 53.1C25.5 52.2 25.8 51.1 26.3 50.0C26.7 48.9 27.4 47.7 28.0 46.5C28.6 45.3 29.4 44.0 30.0 42.9C30.6 41.7 31.3 40.5 31.7 39.3C32.2 38.2 32.5 37.2 32.6 36.2C32.7 35.2 32.6 34.4 32.3 33.6"/><path class="vn" pathLength="1" style="--d:1.45s;--t:0.15s" d="M11.7 23.1C11.5 22.7 11.4 22.3 11.4 21.8C11.3 21.4 11.3 20.9 11.4 20.5C11.4 20.0 11.5 19.5 11.7 18.9C11.8 18.4 12.0 17.9 12.3 17.3C12.5 16.8 12.8 16.2 13.0 15.6C13.3 15.0 13.7 14.4 14.0 13.8C14.3 13.2 14.7 12.6 15.0 12.0"/><path class="vn" pathLength="1" style="--d:1.15s;--t:0.30s" d="M39.7 33.6C40.0 32.8 40.6 32.1 41.4 31.5C42.1 30.9 43.2 30.5 44.3 30.0C45.4 29.6 46.7 29.2 48.0 28.9C49.3 28.5 50.7 28.2 52.0 27.8C53.3 27.4 54.6 27.1 55.7 26.7C56.8 26.2 57.9 25.7 58.6 25.1C59.4 24.5 60.0 23.9 60.3 23.1"/><path class="vv" d="M7 9H24V13L20.5 14L37 50L51 14L47 13V9H65V13L60 14L39 62H33L11 14L7 13z"/><path class="vn" pathLength="1" style="--d:0.70s;--t:0.15s" d="M36.0 61.0C35.3 60.8 34.6 60.7 34.0 60.5C33.3 60.3 32.7 60.1 32.0 59.9C31.4 59.7 30.8 59.5 30.3 59.3C29.7 59.1 29.2 58.9 28.7 58.6C28.2 58.4 27.8 58.1 27.4 57.8C27.0 57.5 26.6 57.2 26.4 56.8C26.1 56.5 25.9 56.1 25.7 55.7"/><path class="hl" pathLength="1" style="--d:1.15s;--t:0.30s" d="M32.3 33.6C32.0 32.8 31.4 32.1 30.6 31.5C29.9 30.9 28.8 30.5 27.7 30.0C26.6 29.6 25.3 29.2 24.0 28.9C22.7 28.5 21.3 28.2 20.0 27.8C18.7 27.4 17.4 27.1 16.3 26.7C15.2 26.2 14.1 25.7 13.4 25.1C12.6 24.5 12.0 23.9 11.7 23.1"/><path class="vn" pathLength="1" style="--d:1.15s;--t:0.30s" d="M32.3 33.6C32.0 32.8 31.4 32.1 30.6 31.5C29.9 30.9 28.8 30.5 27.7 30.0C26.6 29.6 25.3 29.2 24.0 28.9C22.7 28.5 21.3 28.2 20.0 27.8C18.7 27.4 17.4 27.1 16.3 26.7C15.2 26.2 14.1 25.7 13.4 25.1C12.6 24.5 12.0 23.9 11.7 23.1"/><path class="vn" pathLength="1" style="--d:0.70s;--t:0.15s" d="M36.0 61.0C36.7 60.8 37.4 60.7 38.0 60.5C38.7 60.3 39.3 60.1 40.0 59.9C40.6 59.7 41.2 59.5 41.7 59.3C42.3 59.1 42.8 58.9 43.3 58.6C43.8 58.4 44.2 58.1 44.6 57.8C45.0 57.5 45.4 57.2 45.6 56.8C45.9 56.5 46.1 56.1 46.3 55.7"/><path class="hl" pathLength="1" style="--d:0.85s;--t:0.30s" d="M46.3 55.7C46.6 55.0 46.7 54.1 46.6 53.1C46.5 52.2 46.2 51.1 45.7 50.0C45.3 48.9 44.6 47.7 44.0 46.5C43.4 45.3 42.6 44.0 42.0 42.9C41.4 41.7 40.7 40.5 40.3 39.3C39.8 38.2 39.5 37.2 39.4 36.2C39.3 35.2 39.4 34.4 39.7 33.6"/><path class="vn" pathLength="1" style="--d:0.85s;--t:0.30s" d="M46.3 55.7C46.6 55.0 46.7 54.1 46.6 53.1C46.5 52.2 46.2 51.1 45.7 50.0C45.3 48.9 44.6 47.7 44.0 46.5C43.4 45.3 42.6 44.0 42.0 42.9C41.4 41.7 40.7 40.5 40.3 39.3C39.8 38.2 39.5 37.2 39.4 36.2C39.3 35.2 39.4 34.4 39.7 33.6"/><path class="hl" pathLength="1" style="--d:1.45s;--t:0.15s" d="M60.3 23.1C60.5 22.7 60.6 22.3 60.6 21.8C60.7 21.4 60.7 20.9 60.6 20.5C60.6 20.0 60.5 19.5 60.3 18.9C60.2 18.4 60.0 17.9 59.7 17.3C59.5 16.8 59.2 16.2 59.0 15.6C58.7 15.0 58.3 14.4 58.0 13.8C57.7 13.2 57.3 12.6 57.0 12.0"/><path class="vn" pathLength="1" style="--d:1.45s;--t:0.15s" d="M60.3 23.1C60.5 22.7 60.6 22.3 60.6 21.8C60.7 21.4 60.7 20.9 60.6 20.5C60.6 20.0 60.5 19.5 60.3 18.9C60.2 18.4 60.0 17.9 59.7 17.3C59.5 16.8 59.2 16.2 59.0 15.6C58.7 15.0 58.3 14.4 58.0 13.8C57.7 13.2 57.3 12.6 57.0 12.0"/><g transform="translate(25.7 55.7) rotate(196) scale(0.85)"><g class="lf" style="--d:0.90s"><path d="M0 0L5.5-4.800L15.5-2.600L0 0z"/><path class="lf2" d="M0 0L15.5-2.600L7.5 3.600z"/></g></g><g transform="translate(32.3 33.6) rotate(-38) scale(0.72)"><g class="lf" style="--d:1.20s"><path d="M0 0L5.5-4.800L15.5-2.600L0 0z"/><path class="lf2" d="M0 0L15.5-2.600L7.5 3.600z"/></g></g><g transform="translate(11.7 23.1) rotate(200) scale(0.95)"><g class="lf" style="--d:1.50s"><path d="M0 0L5.5-4.800L15.5-2.600L0 0z"/><path class="lf2" d="M0 0L15.5-2.600L7.5 3.600z"/></g></g><g transform="translate(15.0 12.0) rotate(232) scale(0.8)"><g class="lf" style="--d:1.65s"><path d="M0 0L5.5-4.800L15.5-2.600L0 0z"/><path class="lf2" d="M0 0L15.5-2.600L7.5 3.600z"/></g></g><g transform="translate(46.3 55.7) rotate(-14) scale(0.8)"><g class="lf" style="--d:0.90s"><path d="M0 0L5.5-4.800L15.5-2.600L0 0z"/><path class="lf2" d="M0 0L15.5-2.600L7.5 3.600z"/></g></g><g transform="translate(60.3 23.1) rotate(-22) scale(0.95)"><g class="lf" style="--d:1.50s"><path d="M0 0L5.5-4.800L15.5-2.600L0 0z"/><path class="lf2" d="M0 0L15.5-2.600L7.5 3.600z"/></g></g><g transform="translate(57.0 12.0) rotate(-58) scale(0.8)"><g class="lf" style="--d:1.65s"><path d="M0 0L5.5-4.800L15.5-2.600L0 0z"/><path class="lf2" d="M0 0L15.5-2.600L7.5 3.600z"/></g></g></g></svg></a>
       <nav class="nav" aria-label="Main">
         <a href="/research.html">Research</a>
         <a href="/projects.html" aria-current="page">Projects</a>
         <a href="/experience.html">Experience</a>
       </nav>
-      <button class="theme" type="button" id="theme-toggle" aria-label="Switch theme">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <mask id="moon-cut"><rect width="24" height="24" fill="#fff"/><circle class="theme-cut" cx="24" cy="4" r="7" fill="#000"/></mask>
-          <circle class="theme-core" cx="12" cy="12" r="5" mask="url(#moon-cut)"/>
-          <g class="theme-rays"><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/></g>
-        </svg>
-      </button>
+      <div class="themes" role="group" aria-label="Theme">
+        <button type="button" data-set="light" aria-label="Light" title="Light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.500v2.500M12 19v2.500M2.5 12H5M19 12h2.500M5.3 5.300L7 7M17 17l1.7 1.700M5.3 18.700L7 17M17 7l1.7-1.7"/></svg></button>
+        <button type="button" data-set="dark" aria-label="Dark" title="Dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.200z" fill="currentColor"/></svg></button>
+        <button type="button" data-set="ivory" aria-label="Ivory and vermilion" title="Ivory" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#e8501f"/></svg></button>
+      </div>
     </div>
   </header>
 
@@ -122,11 +120,11 @@ std::cout &lt;&lt; tok.decode(out[0]);</pre>
         <p class="tech">Chrome extension, Manifest V3</p>
         <p class="go"><a class="open" href="https://github.com/Krishiv-Vaid/tablin#install-no-coding-needed">Get Tablin</a><a href="https://github.com/Krishiv-Vaid/tablin">Source</a></p>
       </div>
-      <div class="shot"><img src="/public/images/tablin.webp" width="1180" height="720" loading="lazy" alt="Tablin’s focus timer, with its round orange mascot in a party hat"></div>
+      <div class="shot"><img class="not-dark" src="/public/images/tablin.webp?v=2" width="1400" height="875" loading="lazy" alt="Tablin’s focus timer, with its round orange mascot in a party hat"><img class="only-dark" src="/public/images/tablin-dark.webp?v=2" width="1400" height="875" loading="lazy" alt="Tablin’s focus timer, with its round orange mascot in a party hat"></div>
       <div class="more n3">
         <figure><div class="shot"><img src="/public/images/tablin-slingshot.webp" width="640" height="400" loading="lazy" alt="Tablin stretched back like a slingshot at the edge of a page"></div><figcaption>Pull back and let go.</figcaption></figure>
         <figure><div class="shot"><img src="/public/images/tablin-nudge.webp" width="640" height="400" loading="lazy" alt="Tablin asking whether to close the tab"></div><figcaption>Sometimes it asks first.</figcaption></figure>
-        <figure><div class="shot"><img src="/public/images/tablin-collection.webp" width="880" height="550" loading="lazy" alt="Tablin’s wardrobe of colours and hats"></div><figcaption>Focus earns new outfits.</figcaption></figure>
+        <figure><div class="shot"><img class="not-dark" src="/public/images/tablin-collection.webp?v=2" width="1280" height="800" loading="lazy" alt="Tablin’s wardrobe of colours and hats"><img class="only-dark" src="/public/images/tablin-collection-dark.webp?v=2" width="1280" height="800" loading="lazy" alt="Tablin’s wardrobe of colours and hats"></div><figcaption>Focus earns new outfits.</figcaption></figure>
       </div>
     </article>
 
@@ -139,7 +137,7 @@ std::cout &lt;&lt; tok.decode(out[0]);</pre>
         </div>
         <p class="aside">The two pendulums here start 0.001 radians apart. Watch how long they agree.</p>
         <p class="tech">Python, NumPy, SciPy, Matplotlib. 150 tests.</p>
-        <p class="go"><a class="open" href="https://krishiv-vaid.github.io/double-pendulum/">Open the lab</a><a href="https://github.com/Krishiv-Vaid/double-pendulum">Source</a></p>
+        <p class="go"><a href="https://github.com/Krishiv-Vaid/double-pendulum">Source</a></p>
       </div>
       <figure class="pend"><canvas id="pendulum" width="400" height="400" role="img" aria-label="Two live double pendulums that start almost identically and drift apart"></canvas><button class="again" type="button" id="again">Release again</button></figure>
       <div class="more n2">
@@ -159,11 +157,11 @@ std::cout &lt;&lt; tok.decode(out[0]);</pre>
         <p class="tech">React, Vite, Netlify</p>
         <p class="go"><a class="open" href="https://centsible-ca.netlify.app/">Open Centsible</a><a href="https://github.com/Krishiv-Vaid/centsible">Source</a></p>
       </div>
-      <div class="shot"><img src="/public/images/centsible.webp?v=2" width="1600" height="1000" loading="lazy" alt="Centsible: growing stacks of coins beside a savings goal that is 30% complete"></div>
-      <div class="more n3">
-        <figure><div class="shot"><img src="/public/images/centsible-goals.webp?v=2" width="1200" height="750" loading="lazy" alt="Two savings goals with progress rings"></div><figcaption>Each goal says when you’ll reach it.</figcaption></figure>
-        <figure><div class="shot"><img src="/public/images/centsible-pay.webp?v=2" width="1200" height="750" loading="lazy" alt="A monthly paycheque broken down line by line"></div><figcaption>What you really take home.</figcaption></figure>
-        <figure><div class="shot"><img src="/public/images/centsible-chart.webp?v=2" width="1200" height="750" loading="lazy" alt="A chart of savings growing over time"></div><figcaption>Where your savings are heading.</figcaption></figure>
+      <div class="shot"><img src="/public/images/centsible.webp?v=3" width="1600" height="1000" loading="lazy" alt="Centsible: two savings goals beside a Nintendo Switch fund that is 65% complete"></div>
+      <div class="more n3 cards">
+        <figure><div class="shot"><img src="/public/images/centsible-goals.webp?v=3" width="1160" height="870" loading="lazy" alt="Two savings goals, a Nintendo Switch at 65% and a laptop at 40%"></div><figcaption>Each goal says when you’ll reach it.</figcaption></figure>
+        <figure><div class="shot"><img src="/public/images/centsible-spend.webp" width="1160" height="870" loading="lazy" alt="Monthly spending split into food, transport, phone and fun, with the rest going to goals"></div><figcaption>What you spend, and what’s left to save.</figcaption></figure>
+        <figure><div class="shot"><img src="/public/images/centsible-chart.webp?v=3" width="1160" height="870" loading="lazy" alt="A chart of savings growing over time, with a dot for each goal reached"></div><figcaption>Where your savings are heading.</figcaption></figure>
       </div>
     </article>
   </main>
