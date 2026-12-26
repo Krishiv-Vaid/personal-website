@@ -25,51 +25,72 @@
   }
   setTheme(THEMES.includes(root.dataset.theme) ? root.dataset.theme : 'light', false);
   buttons.forEach(b => b.addEventListener('click', () => { if (b.dataset.set !== current) setTheme(b.dataset.set, true); }));
-  const bar = document.querySelector('.themes');
-  if (bar) lens(bar);
+  const nav = document.querySelector('.nav');
+  if (nav) { const links = [...nav.children]; lens(nav, links, () => links.findIndex(a => a.hasAttribute('aria-current')), i => links[i].click()); }
+  const settle = lens(document.querySelector('.themes'), buttons, () => THEMES.indexOf(current), i => { if (THEMES[i] !== current) setTheme(THEMES[i], true); });
+  themeListeners.push(settle);
   systemDark.addEventListener('change', e => {
     let saved = null;
     try { saved = localStorage.getItem('theme'); } catch (err) {}
     if (!saved) setTheme(e.matches ? 'dark' : 'light', false);
   });
 
-  // The glass lens: a damped spring chases the pointer, or the current theme when nobody is pointing.
-  function lens(bar) {
-    const centre = i => buttons[i].offsetLeft + buttons[i].offsetWidth / 2;
-    const chosen = () => centre(THEMES.indexOf(current));
-    let x = chosen(), v = 0, goal = x, held = false, raf = 0, last = 0;
+  // A glass lens for a bar of choices: a damped spring chases the pointer, or the current choice when
+  // nobody is pointing. chosen() may be -1 (no menu item is current on the home page); the lens then fades out.
+  function lens(bar, items, chosen, pick) {
+    const mid = i => items[i].offsetLeft + items[i].offsetWidth / 2, end = items.length - 1;
+    const nearest = to => items.reduce((a, _, i) => Math.abs(mid(i) - to) < Math.abs(mid(a) - to) ? i : a, 0);
+    const start = Math.max(0, chosen());
+    let x = mid(start), v = 0, y = 0, goal = x, goalY = 0, from = -1, inside = false, raf = 0, last = 0;
+    function width() { // slides between the widths of the two nearest items
+      let i = 0;
+      while (i < end - 1 && x > mid(i + 1)) i++;
+      const k = Math.min(1, Math.max(0, (x - mid(i)) / (mid(i + 1) - mid(i))));
+      return items[i].offsetWidth + (items[i + 1].offsetWidth - items[i].offsetWidth) * k;
+    }
     function paint() {
-      bar.style.setProperty('--x', `${x.toFixed(2)}px`);
-      bar.style.setProperty('--s', Math.min(1, Math.abs(v) / 900).toFixed(3));
-      // Icons swell as the lens passes over them.
-      buttons.forEach((b, i) => b.style.setProperty('--m', (1 + 0.3 * Math.exp(-(((x - centre(i)) / 17) ** 2))).toFixed(3)));
+      const set = (k, val) => bar.style.setProperty(k, val);
+      set('--x', `${x.toFixed(2)}px`); set('--y', `${y.toFixed(2)}px`); set('--w', `${width().toFixed(2)}px`);
+      set('--s', Math.min(1, Math.abs(v) / 900).toFixed(3));
+      set('--on', inside || chosen() >= 0 ? 1 : 0);
+      // Labels swell as the lens passes over them.
+      items.forEach((b, i) => b.style.setProperty('--m', (1 + 0.26 * (inside || chosen() >= 0 ? 1 : 0) * Math.exp(-(((x - mid(i)) / (b.offsetWidth * 0.45)) ** 2))).toFixed(3)));
     }
     function tick(now) {
       let dt = Math.min(0.05, (now - last) / 1000); last = now;
-      for (; dt > 0; dt -= 0.004) { const h = Math.min(dt, 0.004); v += ((goal - x) * 420 - v * 26) * h; x += v * h; }
-      const rest = Math.abs(goal - x) < 0.05 && Math.abs(v) < 2;
-      if (rest) { x = goal; v = 0; }
+      for (; dt > 0; dt -= 0.004) { const h = Math.min(dt, 0.004); v += ((goal - x) * 420 - v * 26) * h; x = Math.min(mid(end) + 3, Math.max(mid(0) - 3, x + v * h)); y += (goalY - y) * 18 * h; }
+      const rest = Math.abs(goal - x) < 0.05 && Math.abs(v) < 2 && Math.abs(goalY - y) < 0.05;
+      if (rest) { x = goal; v = 0; y = goalY; }
       paint();
       raf = rest ? 0 : requestAnimationFrame(tick);
     }
-    function go(to) {
-      goal = Math.min(centre(THEMES.length - 1), Math.max(centre(0), to));
-      if (reduceMotion) { x = goal; paint(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    function go(to, up = 0) {
+      goal = Math.min(mid(end), Math.max(mid(0), to)); goalY = up;
+      if (reduceMotion) { x = goal; y = 0; paint(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
     }
-    const at = e => e.clientX - bar.getBoundingClientRect().left;
-    bar.addEventListener('pointerdown', e => { held = true; go(at(e)); });
-    bar.addEventListener('pointermove', e => { if (held || e.pointerType === 'mouse') go(at(e)); });
-    bar.addEventListener('pointerleave', () => { held = false; go(chosen()); });
-    bar.addEventListener('pointercancel', () => { held = false; go(chosen()); });
-    bar.addEventListener('pointerup', e => { // letting go after a drag picks the nearest theme
-      if (!held) return;
-      held = false;
-      const near = THEMES.reduce((a, t, i) => Math.abs(centre(i) - goal) < Math.abs(centre(a) - goal) ? i : a, 0);
-      if (THEMES[near] !== current) setTheme(THEMES[near], true);
-      if (e.pointerType !== 'mouse') go(centre(near));
+    function home() { inside = false; from = -1; const i = chosen(); if (i >= 0) go(mid(i)); else go(goal); paint(); }
+    function follow(e) {
+      const r = bar.getBoundingClientRect(), to = e.clientX - r.left;
+      // Coming in from outside with nothing selected: appear under the pointer.
+      if (!inside && chosen() < 0) { x = Math.min(mid(end), Math.max(mid(0), to)); v = 0; }
+      inside = true;
+      go(to, Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1)) * 2.5);
+    }
+    bar.addEventListener('pointerdown', e => { follow(e); from = nearest(goal); });
+    bar.addEventListener('pointermove', e => { if (from >= 0 || e.pointerType === 'mouse') follow(e); });
+    bar.addEventListener('pointerleave', home);
+    bar.addEventListener('pointercancel', home);
+    bar.addEventListener('pointerup', e => { // letting go over another item after a drag picks it
+      const near = nearest(goal), dragged = from >= 0 && near !== from;
+      from = -1;
+      if (dragged) pick(near);
+      if (e.pointerType !== 'mouse') home();
     });
-    themeListeners.push(() => { if (!bar.matches(':hover')) go(chosen()); });
+    const settle = () => { if (!inside) home(); };
+    addEventListener('resize', settle);
+    document.fonts?.ready.then(settle); // label widths change when the font arrives
     paint();
+    return settle;
   }
 
   /* ---------- visitor counter ----------
