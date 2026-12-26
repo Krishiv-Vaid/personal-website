@@ -6,7 +6,6 @@
   /* ---------- theme ---------- */
   const THEMES = ['light', 'dark', 'ivory'];
   const buttons = [...document.querySelectorAll('.themes button')];
-  const systemDark = matchMedia('(prefers-color-scheme: dark)');
   const themeListeners = [];
 
   let current = null; // set at once; the page itself changes when the transition starts
@@ -23,17 +22,12 @@
     if (document.startViewTransition && !reduceMotion && persist) document.startViewTransition(apply).ready.catch(() => {}); // a quick second click skips the first fade
     else apply();
   }
-  setTheme(THEMES.includes(root.dataset.theme) ? root.dataset.theme : 'light', false);
+  setTheme(THEMES.includes(root.dataset.theme) ? root.dataset.theme : 'ivory', false);
   buttons.forEach(b => b.addEventListener('click', () => { if (b.dataset.set !== current) setTheme(b.dataset.set, true); }));
   const nav = document.querySelector('.nav');
   if (nav) { const links = [...nav.children]; lens(nav, links, () => links.findIndex(a => a.hasAttribute('aria-current')), i => links[i].click()); }
   const settle = lens(document.querySelector('.themes'), buttons, () => THEMES.indexOf(current), i => { if (THEMES[i] !== current) setTheme(THEMES[i], true); });
   themeListeners.push(settle);
-  systemDark.addEventListener('change', e => {
-    let saved = null;
-    try { saved = localStorage.getItem('theme'); } catch (err) {}
-    if (!saved) setTheme(e.matches ? 'dark' : 'light', false);
-  });
 
   // A glass lens for a bar of choices: a damped spring chases the pointer, or the current choice when
   // nobody is pointing. chosen() may be -1 (no menu item is current on the home page); the lens then fades out.
