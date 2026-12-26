@@ -131,18 +131,20 @@ std::cout &lt;&lt; tok.decode(out[0]);</pre>
     <article class="project" id="double-pendulum">
       <div>
         <h2>Double Pendulum</h2>
-        <p class="what">A laboratory for chaos, running live on this page.</p>
+        <p class="what">A chaos laboratory that runs in your browser.</p>
         <div class="txt">
           <p>The equations of motion come from a Lagrangian, integrated with RK4 and adaptive RK45 and DOP853 to an energy error of <strong>1.9 × 10<sup>−7</sup></strong>. It estimates Lyapunov exponents, computes Poincaré sections and maps chaos over initial conditions.</p>
+          <p>In the live demo you can grab a pendulum and throw it, watch up to 20,000 drift apart at once, or explore a fractal of when each one flips. The web page runs the real Python engine, not a rewrite.</p>
         </div>
         <p class="aside">The two pendulums here start 0.001 radians apart. Watch how long they agree.</p>
-        <p class="tech">Python, NumPy, SciPy, Matplotlib. 150 tests.</p>
-        <p class="go"><a href="https://github.com/Krishiv-Vaid/double-pendulum">Source</a></p>
+        <p class="tech">Python, NumPy, SciPy, Matplotlib, Pyodide. 273 tests.</p>
+        <p class="go"><a class="open" href="https://krishiv-vaid.github.io/double-pendulum/">Open the simulator</a><a href="https://github.com/Krishiv-Vaid/double-pendulum">Source</a></p>
       </div>
       <figure class="pend"><canvas id="pendulum" width="400" height="400" role="img" aria-label="Two live double pendulums that start almost identically and drift apart"></canvas><button class="again" type="button" id="again">Release again</button></figure>
-      <div class="more n2">
-        <figure><div class="shot"><img src="/public/images/pendulum-exposure.webp" width="1200" height="750" loading="lazy" alt="The path of a double pendulum’s tip, drawn as one long white tangle on black"></div><figcaption>Forty seconds of one pendulum, as a single long exposure.</figcaption></figure>
-        <figure><div class="shot"><img src="/public/images/pendulum-butterfly.webp" width="1000" height="851" loading="lazy" alt="24 pendulums separating, with a chart of the distance between them"></div><figcaption>24 near-identical pendulums losing each other.</figcaption></figure>
+      <div class="more n3 cards">
+        <figure><div class="shot"><img src="/public/images/pendulum-swarm.webp" width="1160" height="870" loading="lazy" alt="Thousands of pendulum paths fanned into folded lavender threads on black"></div><figcaption>3,000 pendulums that started within half a degree of each other.</figcaption></figure>
+        <figure><div class="shot"><img src="/public/images/pendulum-fractal.webp" width="1160" height="870" loading="lazy" alt="A lavender and black fractal map with feathery edges"></div><figcaption>Every pixel is a starting position, shaded by how soon it flips.</figcaption></figure>
+        <figure><div class="shot"><img src="/public/images/pendulum-studio.webp" width="1160" height="870" loading="lazy" alt="One pendulum’s path drawn as a tangle of lavender lines on black"></div><figcaption>One pendulum’s path, as a long exposure.</figcaption></figure>
       </div>
     </article>
 
