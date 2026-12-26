@@ -5,8 +5,8 @@
   'use strict';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // [start minute, stage], after Figure 1 of the paper.
-  const NIGHT = [[0, 'W'], [10, 'N1'], [17, 'N2'], [30, 'N3'], [75, 'N2'], [85, 'REM'], [95, 'N2'], [115, 'N3'], [155, 'N2'], [175, 'REM'],
-    [195, 'N2'], [225, 'N3'], [245, 'N2'], [270, 'REM'], [300, 'N2'], [365, 'REM'], [402, 'N2'], [435, 'REM'], [474, 'W']];
+  const NIGHT = [[0, 'W'], [6, 'N1'], [15, 'N2'], [30, 'N3'], [60, 'N2'], [75, 'REM'], [87, 'N2'], [102, 'N3'], [138, 'N2'], [165, 'REM'],
+    [183, 'N1'], [189, 'N2'], [216, 'N3'], [231, 'N2'], [258, 'REM'], [285, 'W'], [288, 'N1'], [297, 'N2'], [351, 'REM'], [387, 'N2'], [438, 'REM'], [477, 'W']];
   const LEVEL = { W: 0, REM: 1, N1: 2, N2: 3, N3: 4 };
   const INFO = {
     W: ['Awake', 'Play a sound', 'Fast, shallow brain waves. Drag into the night to fall asleep.'],

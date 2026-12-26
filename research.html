@@ -32,10 +32,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..500;1,400&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&text=%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%BF%E0%A4%B5%20%E0%A4%B5%E0%A5%88%E0%A4%A6&display=swap">
-  <link rel="stylesheet" href="/css/styles.css?v=19">
+  <link rel="stylesheet" href="/css/styles.css?v=20">
   <script src="/js/main.js?v=11" defer></script>
   <script src="/js/bins.js?v=1" defer></script>
-  <script src="/js/sleep.js?v=1" defer></script>
+  <script src="/js/sleep.js?v=2" defer></script>
   <script src="/js/burst.js?v=1" defer></script>
 </head>
 <body>
@@ -104,13 +104,13 @@
     <article class="paper" id="dreams">
       <div>
         <h2>Dream Engineering: How Brain-Computer Interfaces and Neurostimulation Can Influence Dreaming</h2>
-        <p class="src">Preprint, 19 November 2026. Review.</p>
+        <p class="src">Preprint, version 3, 26 December 2026. 17 pages. Review.</p>
         <div class="txt">
           <p>How close is science to shaping what we experience during sleep? This review draws on 50 sources from sleep neuroscience, neural engineering, clinical psychology and neuroethics. It covers decoding sleep imagery, replaying sound cues, closed-loop stimulation and two-way communication with lucid dreamers.</p>
           <p>It also examines consent and mental privacy, and proposes a consent-based closed-loop system with a pilot study to test it. I wrote the original version through STEMinate in 2025, then revised and expanded it.</p>
         </div>
         <p class="aside">It even considers astronauts, and weighs dream engineering in space against the sleep they already lack.</p>
-        <p class="go"><a href="/public/papers/dream-engineering.pdf">PDF</a><a href="https://doi.org/10.5281/zenodo.24373952">Zenodo</a></p>
+        <p class="go"><a href="/public/papers/dream-engineering.pdf?v=3">PDF</a><a href="https://doi.org/10.5281/zenodo.24373952">Zenodo</a></p>
       </div>
       <div>
         <div class="sleep">
@@ -120,6 +120,10 @@
           <div class="toy-row"><p aria-live="polite"><strong class="sleep-stage"></strong> <span class="sleep-text"></span></p><button class="btn" type="button">Play a click</button></div>
         </div>
         <p class="note">Simulated signals. The night follows Figure 1 of the paper.</p>
+      </div>
+      <div class="more n2 diagrams">
+        <figure><div class="shot"><img src="/public/images/dreams-bci.webp" width="1240" height="600" loading="lazy" alt="Diagram: brain signals are acquired, their features extracted and classified, then sent to an application that returns feedback to the user"></div><figcaption>How a brain-computer interface closes the loop.</figcaption></figure>
+        <figure><div class="shot"><img src="/public/images/dreams-system.webp" width="1240" height="600" loading="lazy" alt="Diagram: sense, detect, decide, stimulate and communicate, arranged in a loop around a dreamer, with a privacy layer below"></div><figcaption>The consent-based system the paper proposes. Red marks the ethical safeguards.</figcaption></figure>
       </div>
     </article>
 
