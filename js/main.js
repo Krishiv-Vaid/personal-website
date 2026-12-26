@@ -9,7 +9,9 @@
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
   const themeListeners = [];
 
+  let current = null; // set at once; the page itself changes when the transition starts
   function setTheme(next, persist) {
+    current = next;
     const apply = () => {
       root.dataset.theme = next;
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === next)));
@@ -18,16 +20,57 @@
       themeListeners.forEach(fn => fn());
     };
     if (persist) { try { localStorage.setItem('theme', next); } catch (e) {} }
-    if (document.startViewTransition && !reduceMotion && persist) document.startViewTransition(apply);
+    if (document.startViewTransition && !reduceMotion && persist) document.startViewTransition(apply).ready.catch(() => {}); // a quick second click skips the first fade
     else apply();
   }
   setTheme(THEMES.includes(root.dataset.theme) ? root.dataset.theme : 'light', false);
-  buttons.forEach(b => b.addEventListener('click', () => { if (b.dataset.set !== root.dataset.theme) setTheme(b.dataset.set, true); }));
+  buttons.forEach(b => b.addEventListener('click', () => { if (b.dataset.set !== current) setTheme(b.dataset.set, true); }));
+  const bar = document.querySelector('.themes');
+  if (bar) lens(bar);
   systemDark.addEventListener('change', e => {
     let saved = null;
     try { saved = localStorage.getItem('theme'); } catch (err) {}
     if (!saved) setTheme(e.matches ? 'dark' : 'light', false);
   });
+
+  // The glass lens: a damped spring chases the pointer, or the current theme when nobody is pointing.
+  function lens(bar) {
+    const centre = i => buttons[i].offsetLeft + buttons[i].offsetWidth / 2;
+    const chosen = () => centre(THEMES.indexOf(current));
+    let x = chosen(), v = 0, goal = x, held = false, raf = 0, last = 0;
+    function paint() {
+      bar.style.setProperty('--x', `${x.toFixed(2)}px`);
+      bar.style.setProperty('--s', Math.min(1, Math.abs(v) / 900).toFixed(3));
+      // Icons swell as the lens passes over them.
+      buttons.forEach((b, i) => b.style.setProperty('--m', (1 + 0.3 * Math.exp(-(((x - centre(i)) / 17) ** 2))).toFixed(3)));
+    }
+    function tick(now) {
+      let dt = Math.min(0.05, (now - last) / 1000); last = now;
+      for (; dt > 0; dt -= 0.004) { const h = Math.min(dt, 0.004); v += ((goal - x) * 420 - v * 26) * h; x += v * h; }
+      const rest = Math.abs(goal - x) < 0.05 && Math.abs(v) < 2;
+      if (rest) { x = goal; v = 0; }
+      paint();
+      raf = rest ? 0 : requestAnimationFrame(tick);
+    }
+    function go(to) {
+      goal = Math.min(centre(THEMES.length - 1), Math.max(centre(0), to));
+      if (reduceMotion) { x = goal; paint(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }
+    const at = e => e.clientX - bar.getBoundingClientRect().left;
+    bar.addEventListener('pointerdown', e => { held = true; go(at(e)); });
+    bar.addEventListener('pointermove', e => { if (held || e.pointerType === 'mouse') go(at(e)); });
+    bar.addEventListener('pointerleave', () => { held = false; go(chosen()); });
+    bar.addEventListener('pointercancel', () => { held = false; go(chosen()); });
+    bar.addEventListener('pointerup', e => { // letting go after a drag picks the nearest theme
+      if (!held) return;
+      held = false;
+      const near = THEMES.reduce((a, t, i) => Math.abs(centre(i) - goal) < Math.abs(centre(a) - goal) ? i : a, 0);
+      if (THEMES[near] !== current) setTheme(THEMES[near], true);
+      if (e.pointerType !== 'mouse') go(centre(near));
+    });
+    themeListeners.push(() => { if (!bar.matches(':hover')) go(chosen()); });
+    paint();
+  }
 
   /* ---------- visitor counter ----------
      The request was already sent from <head> (window.__visit); this only renders it. */
