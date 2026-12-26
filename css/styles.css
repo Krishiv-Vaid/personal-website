@@ -169,6 +169,8 @@ input[type="range"] { width: 200px; height: 28px; accent-color: var(--accent); c
 .block { padding: 88px 0 0; }
 .block > h2, .block-head h2 { font: 500 34px/1.15 var(--serif); letter-spacing: -0.015em; }
 .block > h2 { margin-bottom: 28px; }
+#competitions, #interests { padding-top: 56px; }
+:is(#about, #competitions, #interests) > h2 { margin-bottom: 18px; }
 .block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
 .block-head a { font-size: 16px; white-space: nowrap; }
 
@@ -214,7 +216,8 @@ figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--m
 .job { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px 48px; padding: 36px 0; border-top: 1px solid var(--line); }
 .job h3 { font: 600 19px/1.3 var(--sans); display: flex; align-items: flex-start; gap: 12px; }
 .job h3 img { width: 28px; height: 28px; border-radius: 6px; flex: none; }
-.job h3 a { text-decoration: none; }
+main :is(.roles .org, .job h3) a { text-decoration: underline 1px color-mix(in srgb, var(--fg) 28%, transparent); text-underline-offset: 4px; }
+main :is(.roles .org, .job h3) a:hover { text-decoration-color: var(--accent); }
 .graph { width: 28px; height: 28px; flex: none; overflow: visible; }
 .graph path { fill: none; stroke: var(--fg); stroke-width: 1.3; stroke-linejoin: round; }
 .graph circle { fill: var(--accent); }
@@ -272,7 +275,15 @@ figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--m
 .facts > div { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 4px 48px; padding: 16px 0; border-top: 1px solid var(--line); }
 .facts dt { color: var(--fg); font-weight: 500; }
 .facts dd { max-width: 68ch; }
-.love { color: var(--love); }
+.away { max-width: 68ch; }
+/* I ♥ math, I ♥ C++ */
+.loves { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.heart { --tint: var(--love); display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-radius: 99px; font-size: 15px; font-weight: 500; white-space: nowrap; color: var(--fg); background: color-mix(in srgb, var(--tint) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 30%, transparent); }
+.heart-cpp { --tint: #6c63ff; }
+.heart svg { width: 14px; height: 14px; fill: var(--love); }
+.heart .cpp-logo { width: 20px; height: 22.5px; }
+.heart:hover svg:not(.cpp-logo) { animation: beat 0.9s var(--ease) infinite; }
+@keyframes beat { 0%, 45%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1.05); } 38% { transform: scale(1.2); } }
 
 /* ---------- footer ---------- */
 .foot { margin-top: 112px; border-top: 1px solid var(--line); }
