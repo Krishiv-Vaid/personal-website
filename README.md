@@ -15,12 +15,13 @@ python3 -m http.server 8000   # then open http://localhost:8000
 | `index.html` | Home: intro, live figure, short lists of papers, projects and roles |
 | `research.html` | Papers in full, then research positions |
 | `projects.html` | Every project, with links and images |
-| `experience.html` | Work, background, interests |
+| `experience.html` | Work, background, competitions, interests |
 | `css/styles.css` | Design tokens (light and dark) at the top, then components |
 | `js/main.js` | Theme toggle, visitor-counter display, double-pendulum canvas |
 | `js/bins.js` | The figure of optimal solutions from *Sorting Pairs in Bins*, with the solution data for 3 to 39 bins |
-| `public/icon.svg` | The icon: a double pendulum caught mid-swing in the shape of a V. The header repeats it inline so it can move |
+| `public/icon.svg`, `public/favicon.svg` | The icon: a V with vines and flowers growing up it, and a simpler version for browser tabs. The header repeats it inline so it can move |
 | `js/sleep.js`, `js/burst.js` | The sleep and radio burst figures. All their signals are simulated |
+| `js/circles.js`, `js/steer.js` | The maximal average and brain-steering figures on the research page |
 | `public/papers/` | The *Dream Engineering* PDF |
 | `public/images/` | Project screenshots and the social preview |
 | `public/logos/` | Small org logos |

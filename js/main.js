@@ -37,7 +37,7 @@
     addEventListener('pointermove', e => {
       const r = eye.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
       const k = 1 / Math.max(40, Math.hypot(dx, dy));
-      ball.style.transform = `translate(${dx * k * 5.5}px, ${dy * k * 3.5}px)`;
+      ball.style.transform = `translate(${dx * k * 8}px, ${dy * k * 4}px)`;
     }, { passive: true });
     const odo = visits.querySelector('.odo');
     const visitsSr = document.getElementById('visits-sr');
