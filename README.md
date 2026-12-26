@@ -33,7 +33,7 @@ To edit content, change the text in the HTML directly. The header and footer are
 
 ## Theme
 
-There are three themes: light, dark, and ivory (ivory and vermilion). The site follows the system setting until the visitor picks one in the header. After that the choice is saved in `localStorage`. An inline script in `<head>` applies it before first paint, so the page never flashes the wrong theme. To change colors, edit the variables in `:root` and `:root[data-theme="…"]`. To remove ivory, delete its button in each page and its rules in the CSS.
+There are three themes: light, dark, and ivory (ivory and vermilion). New visitors see ivory. Once a visitor picks a theme in the header, the choice is saved in `localStorage`. An inline script in `<head>` applies it before first paint, so the page never flashes the wrong theme. To change colors, edit the variables in `:root` and `:root[data-theme="…"]`. To change the default, edit `data-theme` on `<html>` and the fallback in the inline script in each page, plus the fallback in `js/main.js`.
 
 ## Visitor counter
 
