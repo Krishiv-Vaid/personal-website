@@ -74,7 +74,7 @@
       const a = avg[i].toFixed(2);
       text.textContent = hit ? `That’s the largest average, ${a}. Repeat at every point and you get the maximal function.`
         : moved ? `The average on this circle is ${a}. The largest is ${avg[best].toFixed(2)}.`
-          : 'Bluer means larger. Resize the circle until its average is as large as it can be, or drag the point.';
+          : 'Stronger colour means larger. Resize the circle until its average is as large as it can be, or drag the point.';
     }
     range.max = STEPS - 1;
     range.addEventListener('input', () => { moved = true; draw(); });

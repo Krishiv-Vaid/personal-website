@@ -4,22 +4,25 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- theme ---------- */
-  const toggle = document.getElementById('theme-toggle');
+  const THEMES = ['light', 'dark', 'ivory'];
+  const buttons = [...document.querySelectorAll('.themes button')];
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
   const themeListeners = [];
 
   function setTheme(next, persist) {
     const apply = () => {
       root.dataset.theme = next;
-      toggle.setAttribute('aria-label', `Switch to ${next === 'dark' ? 'light' : 'dark'} theme`);
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === next)));
+      const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+      document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = bg; });
       themeListeners.forEach(fn => fn());
     };
     if (persist) { try { localStorage.setItem('theme', next); } catch (e) {} }
     if (document.startViewTransition && !reduceMotion && persist) document.startViewTransition(apply);
     else apply();
   }
-  setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
-  toggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+  setTheme(THEMES.includes(root.dataset.theme) ? root.dataset.theme : 'light', false);
+  buttons.forEach(b => b.addEventListener('click', () => { if (b.dataset.set !== root.dataset.theme) setTheme(b.dataset.set, true); }));
   systemDark.addEventListener('change', e => {
     let saved = null;
     try { saved = localStorage.getItem('theme'); } catch (err) {}
