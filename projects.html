@@ -94,13 +94,14 @@ std::cout &lt;&lt; tok.decode(out[0]);</pre>
         <p class="what">A chess engine from scratch, with a board to play it on and a game review that runs in your browser.</p>
         <div class="txt">
           <p>I measured version 2.0 at <strong>3246 ± 29</strong> on the CCRL Blitz scale, over 600 games against engines with published ratings. It isn’t an official CCRL rating.</p>
-          <p>Its neural network learned only from the engine’s own games, and is worth 81 ± 20 Elo over the hand-written evaluation it replaced. The whole engine compiles to WebAssembly, so there is nothing to install.</p>
+          <p>Its neural network learned only from the engine’s own games, and is worth 81 ± 20 Elo over the hand-written evaluation it replaced.</p>
+          <p>Play it at eight levels in your browser, with nothing to install. A browser extension reviews your finished Lichess and Chess.com games in one click.</p>
         </div>
         <p class="aside">One early 520-game test includes 8 losses that had nothing to do with chess: the laptop went to sleep.</p>
         <p class="tech">C++20, NNUE, WebAssembly, Python</p>
-        <p class="go"><a class="open" href="https://krishiv-vaid.github.io/endgame/">Play Endgame</a><a href="https://krishiv-vaid.github.io/endgame/review.html">Review a game</a><a href="https://github.com/Krishiv-Vaid/endgame/releases">Download</a><a href="https://github.com/Krishiv-Vaid/endgame">Source</a></p>
+        <p class="go"><a class="open" href="https://krishiv-vaid.github.io/endgame/">Play Endgame</a><a href="https://krishiv-vaid.github.io/endgame/review.html">Review a game</a><a href="https://krishiv-vaid.github.io/endgame/download.html">Download</a><a href="https://github.com/Krishiv-Vaid/endgame">Source</a></p>
       </div>
-      <div class="shot"><img src="/public/images/endgame.webp" width="1600" height="975" alt="Endgame’s analysis board showing a chess position and its three best lines"></div>
+      <div class="shot"><img src="/public/images/endgame.webp?v=2" width="1600" height="975" alt="Endgame’s analysis board showing a chess position and its three best lines"></div>
       <div class="more n2">
         <figure><div class="shot"><img src="/public/images/endgame-brilliant.webp?v=2" width="1264" height="790" loading="lazy" alt="A knight sacrifice on the board, marked as a brilliant move"></div><figcaption>A brilliant move, marked on the board.</figcaption></figure>
         <figure><div class="shot"><img src="/public/images/endgame-review.webp?v=2" width="1264" height="790" loading="lazy" alt="Game review panel with an evaluation graph and accuracy scores"></div><figcaption>The review scores both players and sorts every move.</figcaption></figure>
