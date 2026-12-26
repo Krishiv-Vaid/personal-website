@@ -201,6 +201,8 @@ figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--m
 .more.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .more .shot { aspect-ratio: 16 / 10; }
 .more img { height: 100%; object-fit: cover; }
+.more.diagrams .shot { aspect-ratio: auto; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.more.diagrams img { height: auto; mix-blend-mode: multiply; }
 .bars { margin-top: 24px; font-size: 15px; }
 .bars figcaption { margin: 0 0 10px; }
 .bars p { display: grid; grid-template-columns: 84px minmax(0, 1fr) 72px; gap: 12px; align-items: center; color: var(--fg); font-variant-numeric: tabular-nums; }
