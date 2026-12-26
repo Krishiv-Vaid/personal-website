@@ -32,6 +32,13 @@
   if (visits) counter(visits);
 
   function counter(visits) {
+    // The eye follows the pointer.
+    const eye = visits.querySelector('.eye'), ball = visits.querySelector('.eye-ball');
+    addEventListener('pointermove', e => {
+      const r = eye.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
+      const k = 1 / Math.max(40, Math.hypot(dx, dy));
+      ball.style.transform = `translate(${dx * k * 5.5}px, ${dy * k * 3.5}px)`;
+    }, { passive: true });
     const odo = visits.querySelector('.odo');
     const visitsSr = document.getElementById('visits-sr');
 
@@ -162,7 +169,7 @@
     addEventListener('resize', () => { resize(); draw(); });
 
     const settle = () => { if (reduceMotion) for (let i = 0; i < MAX_TRAIL; i++) step(); draw(); };
-    document.getElementById('again').addEventListener('click', () => { release(); settle(); });
+    document.getElementById('again')?.addEventListener('click', () => { release(); settle(); });
     if (reduceMotion) { settle(); return; }
     let visible = false, raf = 0;
     const loop = () => { step(); draw(); raf = requestAnimationFrame(loop); };

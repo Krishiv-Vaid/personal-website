@@ -10,15 +10,15 @@
   <meta property="og:description" content="TinyTorch, Endgame, Tablin and other projects by Krishiv Vaid.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://krishvaid.me/projects.html">
-  <meta property="og:image" content="https://krishvaid.me/public/images/social-preview.png?v=2">
+  <meta property="og:image" content="https://krishvaid.me/public/images/social-preview.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="/public/vaid-icon.svg?v=3" type="image/svg+xml">
-  <link rel="icon" href="/public/favicon-32.png?v=3" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/public/apple-touch-icon.png?v=3">
+  <link rel="icon" href="/public/icon.svg?v=1" type="image/svg+xml">
+  <link rel="icon" href="/public/favicon-32.png?v=4" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/public/apple-touch-icon.png?v=4">
   <!-- Set the theme before first paint so there is no flash. -->
   <script>
     (function () {
@@ -32,14 +32,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..500;1,400&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&text=%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%BF%E0%A4%B5%20%E0%A4%B5%E0%A5%88%E0%A4%A6&display=swap">
-  <link rel="stylesheet" href="/css/styles.css?v=18">
-  <script src="/js/main.js?v=10" defer></script>
+  <link rel="stylesheet" href="/css/styles.css?v=19">
+  <script src="/js/main.js?v=11" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap top-inner">
-      <a class="brand" href="/" aria-label="Krishiv Vaid, home"><svg class="mark" viewBox="-33 -1072 1542 1111" aria-hidden="true"><path class="mark-glyph" d="M690 -740V-632H580V0H454V-158Q428 -119 384.5 -97.0Q341 -75 285 -75Q217 -75 165.5 -105.5Q114 -136 86.5 -190.0Q59 -244 59 -314Q59 -381 87.0 -434.0Q115 -487 166.5 -516.5Q218 -546 285 -546Q342 -546 385.0 -524.0Q428 -502 454 -463V-632H-21V-740ZM454 -309V-310Q454 -364 418.5 -403.0Q383 -442 319 -442Q261 -442 223.5 -406.0Q186 -370 186 -311Q186 -251 223.5 -214.5Q261 -178 319 -178Q362 -178 392.5 -197.0Q423 -216 438.5 -246.0Q454 -276 454 -309ZM578 -737H468Q405 -780 378.0 -795.0Q351 -810 325.0 -814.0Q299 -818 241 -818H191V-899H238Q294 -899 321.0 -895.5Q348 -892 375.5 -878.5Q403 -865 444 -833Q406 -901 375.0 -932.0Q344 -963 316.5 -970.5Q289 -978 243 -978H191V-1060H241Q321 -1060 362.5 -1042.5Q404 -1025 450.5 -960.0Q497 -895 578 -737ZM861 -301Q861 -246 894.0 -213.5Q927 -181 982 -181Q1027 -181 1059.5 -209.0Q1092 -237 1092 -289H1211V27H1085V-138Q1063 -109 1027.0 -93.5Q991 -78 945 -78Q885 -78 836.0 -104.0Q787 -130 758.0 -181.0Q729 -232 729 -305Q729 -380 763.5 -433.5Q798 -487 858.5 -514.0Q919 -541 996 -541H1046V-632H649V-740H1302L1301 -632H1176V-430H1009Q943 -430 902.0 -396.0Q861 -362 861 -301Z"/><circle class="mark-dot" cx="1411" cy="-75" r="84"/></svg></a>
+      <a class="brand" href="/" aria-label="Krishiv Vaid, home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g class="mark-arm"><path d="M12 12L30 52"/><g class="mark-bob"><path d="M30 52L51 14"/><circle class="mark-dot" cx="51" cy="14" r="9"/></g><circle class="mark-pin" cx="12" cy="12" r="5.5"/></g></svg></a>
       <nav class="nav" aria-label="Main">
         <a href="/research.html">Research</a>
         <a href="/projects.html" aria-current="page">Projects</a>
@@ -73,6 +73,7 @@
         <p class="tech">C++20, Python, AVX-512, CMake. 161 test cases.</p>
         <p class="go"><a href="https://github.com/Krishiv-Vaid/tinytorch">Source</a></p>
       </div>
+      <div>
       <pre class="code" tabindex="0" aria-label="TinyTorch code sample"><i>// run GPT-2, no dependencies</i>
 <b>auto</b> model = nn::load_pretrained("gpt2");
 Tokenizer tok = Tokenizer::load("gpt2");
@@ -82,6 +83,12 @@ model->quantize_int8();
     {tok.encode("The meaning of life is")},
     {.max_new_tokens = 40, .top_p = 0.95});
 std::cout &lt;&lt; tok.decode(out[0]);</pre>
+        <figure class="bars">
+          <figcaption>Peak memory for attention over 4,096 tokens</figcaption>
+          <p><span>Textbook</span><b style="width:100%"></b><span>840 MiB</span></p>
+          <p><span>TinyTorch</span><b style="width:1.9%"></b><span>16 MiB</span></p>
+        </figure>
+      </div>
     </article>
 
     <article class="project" id="endgame">
@@ -97,6 +104,10 @@ std::cout &lt;&lt; tok.decode(out[0]);</pre>
         <p class="go"><a href="https://krishiv-vaid.github.io/endgame/">Play it</a><a href="https://krishiv-vaid.github.io/endgame/review.html">Review a game</a><a href="https://github.com/Krishiv-Vaid/endgame">Source</a></p>
       </div>
       <div class="shot"><img src="/public/images/endgame.webp" width="1600" height="975" alt="Endgame’s analysis board showing a chess position and its three best lines"></div>
+      <div class="more n2">
+        <figure><div class="shot"><img src="/public/images/endgame-brilliant.webp" width="860" height="538" loading="lazy" alt="A knight sacrifice on the board, marked as a brilliant move"></div><figcaption>A brilliant move, marked on the board.</figcaption></figure>
+        <figure><div class="shot"><img src="/public/images/endgame-review.webp" width="770" height="481" loading="lazy" alt="Game review panel with an evaluation graph and accuracy scores"></div><figcaption>Review scores both players’ accuracy.</figcaption></figure>
+      </div>
     </article>
 
     <article class="project" id="tablin">
@@ -112,6 +123,11 @@ std::cout &lt;&lt; tok.decode(out[0]);</pre>
         <p class="go"><a href="https://github.com/Krishiv-Vaid/tablin">Source</a></p>
       </div>
       <div class="shot"><img src="/public/images/tablin.webp" width="1180" height="720" loading="lazy" alt="Tablin’s focus timer, with its round orange mascot in a party hat"></div>
+      <div class="more n3">
+        <figure><div class="shot"><img src="/public/images/tablin-slingshot.webp" width="640" height="400" loading="lazy" alt="Tablin stretched back like a slingshot at the edge of a page"></div><figcaption>Pull back and let go.</figcaption></figure>
+        <figure><div class="shot"><img src="/public/images/tablin-nudge.webp" width="640" height="400" loading="lazy" alt="Tablin asking whether to close the tab"></div><figcaption>Sometimes it asks first.</figcaption></figure>
+        <figure><div class="shot"><img src="/public/images/tablin-collection.webp" width="880" height="550" loading="lazy" alt="Tablin’s wardrobe of colours and hats"></div><figcaption>Focus earns new outfits.</figcaption></figure>
+      </div>
     </article>
 
     <article class="project" id="double-pendulum">
@@ -126,6 +142,10 @@ std::cout &lt;&lt; tok.decode(out[0]);</pre>
         <p class="go"><a href="https://krishiv-vaid.github.io/double-pendulum/">Try it</a><a href="https://github.com/Krishiv-Vaid/double-pendulum">Source</a></p>
       </div>
       <figure class="pend"><canvas id="pendulum" width="400" height="400" role="img" aria-label="Two live double pendulums that start almost identically and drift apart"></canvas><button class="again" type="button" id="again">Release again</button></figure>
+      <div class="more n2">
+        <figure><div class="shot"><img src="/public/images/pendulum-fractal.webp" width="548" height="342" loading="lazy" alt="A fractal map of when each starting position first flips"></div><figcaption>Time to first flip, for every pair of starting angles.</figcaption></figure>
+        <figure><div class="shot"><img src="/public/images/pendulum-butterfly.webp" width="1000" height="851" loading="lazy" alt="24 pendulums separating, with a chart of the distance between them"></div><figcaption>24 near-identical pendulums losing each other.</figcaption></figure>
+      </div>
     </article>
 
     <article class="project" id="centsible">
@@ -140,6 +160,11 @@ std::cout &lt;&lt; tok.decode(out[0]);</pre>
         <p class="go"><a href="https://centsible-ca.netlify.app/">Open it</a><a href="https://github.com/Krishiv-Vaid/centsible">Source</a></p>
       </div>
       <div class="shot"><img src="/public/images/centsible.webp" width="860" height="392" loading="lazy" alt="Centsible’s title screen, reading “make sense of your cents”"></div>
+      <div class="more n3">
+        <figure><div class="shot"><img src="/public/images/centsible-goals.webp" width="860" height="538" loading="lazy" alt="Two savings goals with progress rings"></div><figcaption>Each goal says when you’ll reach it.</figcaption></figure>
+        <figure><div class="shot"><img src="/public/images/centsible-pay.webp" width="860" height="660" loading="lazy" alt="A monthly paycheque broken down line by line"></div><figcaption>What you really take home.</figcaption></figure>
+        <figure><div class="shot"><img src="/public/images/centsible-chart.webp" width="860" height="538" loading="lazy" alt="A chart of savings growing over time"></div><figcaption>Where your savings are heading.</figcaption></figure>
+      </div>
     </article>
   </main>
 
