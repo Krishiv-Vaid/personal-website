@@ -19,7 +19,9 @@ python3 -m http.server 8000   # then open http://localhost:8000
 | `css/styles.css` | Design tokens (light and dark) at the top, then components |
 | `js/main.js` | Theme toggle, visitor-counter display, double-pendulum canvas |
 | `js/bins.js` | The figure of optimal solutions from *Sorting Pairs in Bins*, with the solution data for 3 to 39 bins |
-| `public/vaid-icon.svg` | The **वैद.** mark: वैद set in Poppins SemiBold and converted to an SVG path, plus the blue accent dot |
+| `public/icon.svg` | The icon: a double pendulum caught mid-swing in the shape of a V. The header repeats it inline so it can move |
+| `js/sleep.js`, `js/burst.js` | The sleep and radio burst figures. All their signals are simulated |
+| `public/papers/` | The *Dream Engineering* PDF |
 | `public/images/` | Project screenshots and the social preview |
 | `public/logos/` | Small org logos |
 | `counter/` | Cloudflare Worker behind the visitor counter |
