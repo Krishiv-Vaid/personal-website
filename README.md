@@ -27,7 +27,9 @@ python3 -m http.server 8000   # then open http://localhost:8000
 | `public/logos/` | Small org logos |
 | `counter/` | Cloudflare Worker behind the visitor counter |
 | `404.html` | Not-found page |
-| `resume.html`, `projects/*.html`, … | Redirects so old URLs still land somewhere useful |
+| `resume.html`, `js/resume.js` | Resume page: an access code unlocks the full PDF, or visitors request it by email |
+| `public/resume.enc` | The full resume, encrypted. The format is described in `js/resume.js`. Never commit the plain PDF or the code |
+| `projects/*.html`, … | Redirects so old URLs still land somewhere useful |
 
 To edit content, change the text in the HTML directly. The header and footer are repeated in each page, so change them in all of them. When you edit the CSS or a script, bump its `?v=` number in every page.
 
